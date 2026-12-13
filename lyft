@@ -1,0 +1,2891 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="scroll">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MythicLift" />
+  <meta name="theme-color" content="#F2E9D8" id="metaThemeColor" />
+  <title>MythicLift — Archival Iron &amp; Ink Grimoire</title>
+
+  <!-- Inline SVG App Icon & Standalone PWA Manifest -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23F2E9D8'/%3E%3Crect x='8' y='8' width='84' height='84' fill='none' stroke='%23B22222' stroke-width='5'/%3E%3Crect x='15' y='15' width='70' height='70' fill='%23B22222'/%3E%3Cpath d='M32 68L50 26L68 68M38 54H62' fill='none' stroke='%23FAF5EA' stroke-width='6' stroke-linecap='square'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23F2E9D8'/%3E%3Crect x='8' y='8' width='84' height='84' fill='none' stroke='%23B22222' stroke-width='5'/%3E%3Crect x='15' y='15' width='70' height='70' fill='%23B22222'/%3E%3Cpath d='M32 68L50 26L68 68M38 54H62' fill='none' stroke='%23FAF5EA' stroke-width='6' stroke-linecap='square'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22MythicLift%20Grimoire%22%2C%22short_name%22%3A%22MythicLift%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F2E9D8%22%2C%22theme_color%22%3A%22%23B22222%22%7D" />
+
+  <style>
+    /* =========================================================================
+       1. ARCHIVAL DESIGN TOKENS — XUAN INK SCROLL & OBSIDIAN LACQUER
+       ========================================================================= */
+    :root, [data-theme="scroll"] {
+      --bg: #F2E9D8;
+      --surface: #FAF5EA;
+      --well: #E8DEC9;
+      --well-hover: #DDD0B6;
+      --ink: #1C1917;
+      --ink-2: #6B5E51;
+      --ink-3: #968778;
+      --rule: rgba(28, 25, 23, 0.2);
+      --rule-strong: #2C251F;
+
+      --vermilion: #B22222;
+      --vermilion-dark: #851818;
+      --vermilion-tint: rgba(178, 34, 34, 0.11);
+
+      --gold: #B8860B;
+      --gold-bright: #C9972E;
+      --gold-tint: rgba(184, 134, 11, 0.14);
+
+      --jade: #2D6A4F;
+      --jade-dark: #1E4B37;
+      --jade-tint: rgba(45, 106, 79, 0.12);
+
+      --prussian: #254E6B;
+      --prussian-tint: rgba(37, 78, 107, 0.12);
+
+      --overlay: rgba(20, 16, 12, 0.74);
+      --paper-opacity: 0.048;
+      --shadow-frame: 0 2px 0 rgba(28, 25, 23, 0.12);
+    }
+
+    [data-theme="lacquer"] {
+      --bg: #11100E;
+      --surface: #1B1916;
+      --well: #25221D;
+      --well-hover: #302B24;
+      --ink: #EDE4D3;
+      --ink-2: #A89A86;
+      --ink-3: #736757;
+      --rule: rgba(212, 169, 78, 0.24);
+      --rule-strong: #D4A94E;
+
+      --vermilion: #D6453A;
+      --vermilion-dark: #9B2A21;
+      --vermilion-tint: rgba(214, 69, 58, 0.16);
+
+      --gold: #D4A94E;
+      --gold-bright: #E8C16F;
+      --gold-tint: rgba(212, 169, 78, 0.16);
+
+      --jade: #3E9B74;
+      --jade-dark: #25684C;
+      --jade-tint: rgba(62, 155, 116, 0.16);
+
+      --prussian: #679FC7;
+      --prussian-tint: rgba(103, 159, 199, 0.16);
+
+      --overlay: rgba(6, 5, 4, 0.85);
+      --paper-opacity: 0.032;
+      --shadow-frame: 0 3px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    :root {
+      --font-display: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+      --font-body: Georgia, "Palatino Linotype", "Times New Roman", serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --spring: cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { background: none; border: none; cursor: pointer; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .serif-cap { font-family: var(--font-display); letter-spacing: 0.05em; text-transform: uppercase; }
+    .label-cap {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+    }
+    .hidden { display: none !important; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Procedural Rice-Paper / Lacquer Fiber Grain Overlay */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: var(--paper-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    /* =========================================================================
+       2. ARCHITECTURAL GRIMOIRE SHELL & GOLD-LEAF INK FRAMES
+       ========================================================================= */
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background: var(--bg);
+      position: relative;
+      padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 500px) {
+      .app-shell {
+        border-left: 1.5px solid var(--rule-strong);
+        border-right: 1.5px solid var(--rule-strong);
+      }
+    }
+
+    .ink-frame {
+      position: relative;
+      background: var(--surface);
+      border: 1.5px solid var(--rule-strong);
+      box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 4px var(--rule), var(--shadow-frame);
+      padding: 15px 14px;
+    }
+    .ink-frame::before, .ink-frame::after {
+      content: '';
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      pointer-events: none;
+      border-color: var(--gold);
+      border-style: solid;
+    }
+    .ink-frame::before { top: 4px; left: 4px; border-width: 2px 0 0 2px; }
+    .ink-frame::after { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; }
+
+    .btn-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 42px;
+      padding: 0 15px;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink);
+      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+      transition: transform 0.08s ease, background 0.14s ease;
+      user-select: none;
+    }
+    .btn-seal:active { transform: translateY(2px); }
+    .btn-seal-sm { height: 34px; padding: 0 11px; font-size: 11px; }
+    .btn-seal-xs { height: 28px; padding: 0 9px; font-size: 10px; }
+    .btn-block { width: 100%; }
+
+    .btn-vermilion { background: var(--vermilion); color: #FAF5EA; border-color: var(--vermilion-dark); }
+    .btn-jade { background: var(--jade); color: #FAF5EA; border-color: var(--jade-dark); }
+    .btn-gold { background: var(--gold); color: #FAF5EA; border-color: var(--rule-strong); }
+    .btn-well { background: var(--well); color: var(--ink); border-color: var(--rule); }
+    .btn-danger { background: var(--vermilion-tint); color: var(--vermilion); border-color: var(--vermilion); }
+
+    .icon-seal {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink);
+      transition: transform 0.1s ease, background 0.12s;
+    }
+    .icon-seal:active { transform: scale(0.92); }
+    .icon-seal.lit { border-color: var(--jade); color: var(--jade); background: var(--jade-tint); }
+
+    .ribbon-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid currentColor;
+      clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+    }
+    .ribbon-vermilion { color: var(--vermilion); background: var(--vermilion-tint); }
+    .ribbon-jade { color: var(--jade); background: var(--jade-tint); }
+    .ribbon-gold { color: var(--gold); background: var(--gold-tint); }
+    .ribbon-prussian { color: var(--prussian); background: var(--prussian-tint); }
+
+    /* =========================================================================
+       3. STICKY HEADER, 7-DAY HANKO SEAL STRIP & LIVE PARALLAX BANNER
+       ========================================================================= */
+    .sticky-top {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: var(--bg);
+      border-bottom: 1.5px solid var(--rule-strong);
+      padding-top: env(safe-area-inset-top);
+    }
+    .nav-header {
+      height: 52px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hanko-streak {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-2);
+    }
+    .hanko-streak.lit {
+      border-color: var(--vermilion);
+      background: var(--vermilion);
+      color: #FAF5EA;
+    }
+
+    .seal-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      padding: 7px 14px 8px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule);
+    }
+    .seal-node { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .seal-box {
+      width: 26px; height: 26px;
+      border: 1.5px solid var(--rule);
+      background: var(--well);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ink-3);
+      font-family: var(--font-mono);
+      font-size: 10px; font-weight: 800;
+    }
+    .seal-box.workout {
+      background: var(--vermilion);
+      border-color: var(--vermilion-dark);
+      color: #FAF5EA;
+      transform: rotate(-3deg);
+    }
+    .seal-box.shield {
+      background: var(--jade);
+      border-color: var(--jade-dark);
+      color: #FAF5EA;
+    }
+    .seal-box.today {
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 0 2px var(--gold-tint);
+    }
+    .seal-lbl { font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; color: var(--ink-2); }
+
+    .ledger-banner {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 10px;
+      padding: 8px 14px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--rule);
+      align-items: center;
+    }
+    .mini-diorama {
+      width: 92px;
+      height: 58px;
+      border: 1.5px solid var(--rule-strong);
+      position: relative;
+      overflow: hidden;
+      background: #14110E;
+      cursor: pointer;
+    }
+    .mini-diorama canvas { width: 100%; height: 100%; display: block; }
+    .speech-scroll {
+      background: var(--surface);
+      border-left: 3px solid var(--vermilion);
+      border-top: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 6px 10px;
+      font-size: 13.5px;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .speech-scroll strong {
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+      display: block;
+      margin-bottom: 1px;
+    }
+
+    .cycle-strip {
+      display: flex; gap: 5px; padding: 7px 14px;
+      overflow-x: auto; scrollbar-width: none; background: var(--well);
+    }
+    .cycle-strip::-webkit-scrollbar { display: none; }
+    .cycle-tab {
+      flex: 0 0 auto; padding: 5px 10px;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      color: var(--ink-2); background: var(--surface);
+      border: 1px solid var(--rule);
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .cycle-tab.active {
+      background: var(--ink); color: var(--bg); border-color: var(--ink);
+    }
+    .today-pip { width: 6px; height: 6px; background: var(--vermilion); transform: rotate(45deg); }
+
+    .metrics-ledger {
+      padding: 10px 14px 11px;
+      background: var(--surface);
+      border-bottom: 1.5px solid var(--rule-strong);
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .brush-wrap { width: 100%; height: 12px; position: relative; }
+    .metrics-grid { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .m-col { display: flex; flex-direction: column; }
+    .m-num { font-family: var(--font-mono); font-size: 14px; font-weight: 800; color: var(--ink); }
+
+    /* =========================================================================
+       4. 5-COLUMN EDITORIAL LEDGER TABLE & HANKO SEAL STAMP
+       ========================================================================= */
+    .ex-ledger { margin: 12px 12px 0; transition: border-color 0.25s; }
+    .ex-ledger.ex-done {
+      border-color: var(--jade);
+      box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 4px var(--jade-tint), var(--shadow-frame);
+    }
+    .ex-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+    .ex-name {
+      font-family: var(--font-display);
+      font-size: 15px; font-weight: 700; color: var(--ink);
+      letter-spacing: 0.02em; line-height: 1.25;
+    }
+    .ex-note { font-size: 13px; font-style: italic; color: var(--ink-2); margin-bottom: 9px; }
+
+    .ledger-cols {
+      display: grid; grid-template-columns: 34px 1fr 70px 60px 40px;
+      gap: 6px; padding: 4px 0 6px;
+      border-bottom: 1.5px solid var(--rule-strong);
+      font-family: var(--font-mono); font-size: 9.5px; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); text-align: center;
+    }
+    .ledger-cols .col-prev { text-align: left; padding-left: 4px; }
+
+    .set-line {
+      display: grid; grid-template-columns: 34px 1fr 70px 60px 40px;
+      gap: 6px; align-items: center; padding: 7px 2px;
+      border-bottom: 1px solid var(--rule);
+      position: relative; overflow: hidden;
+      transition: background 0.18s ease;
+    }
+    .set-line:last-child { border-bottom: none; }
+    .set-line.done { background: var(--jade-tint); }
+    .set-line.pr-line {
+      background: linear-gradient(90deg, var(--gold-tint), var(--vermilion-tint));
+    }
+    .set-line.pr-line::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(110deg, transparent 22%, rgba(229, 188, 99, 0.5) 50%, transparent 78%);
+      transform: translateX(-100%);
+      animation: goldSweep 1.05s ease-out forwards;
+    }
+    @keyframes goldSweep { to { transform: translateX(120%); } }
+
+    .type-cell {
+      width: 28px; height: 28px; margin: 0 auto;
+      border: 1px solid var(--rule); background: var(--well);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .type-cell.type-W { border-color: var(--gold); color: var(--gold); background: var(--gold-tint); }
+    .type-cell.type-D { border-color: var(--prussian); color: var(--prussian); background: var(--prussian-tint); }
+    .type-cell.type-F { border-color: var(--vermilion); color: var(--vermilion); background: var(--vermilion-tint); }
+
+    .prev-cell {
+      text-align: left; padding: 4px; font-family: var(--font-mono);
+      font-size: 11.5px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .prev-cell.has-prev:active { background: var(--well); color: var(--ink); }
+
+    .ledger-in {
+      width: 100%; height: 32px;
+      background: var(--well); border: 1px solid var(--rule);
+      text-align: center; font-family: var(--font-mono); font-size: 13.5px; font-weight: 700;
+      color: var(--ink); outline: none;
+    }
+    .ledger-in:focus { border-color: var(--vermilion); background: var(--surface); }
+    .ledger-in::placeholder { color: var(--ink-3); font-weight: 500; }
+
+    .hanko-btn {
+      width: 34px; height: 32px; margin: 0 auto;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--surface); color: var(--ink-3);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s var(--spring), background 0.14s, color 0.14s;
+    }
+    .hanko-btn.stamped {
+      background: var(--vermilion);
+      border-color: var(--vermilion-dark);
+      color: #FAF5EA;
+      transform: rotate(-4deg);
+      box-shadow: inset 0 0 0 2px rgba(250, 245, 234, 0.35);
+      animation: stampImpact 0.28s var(--spring);
+    }
+    @keyframes stampImpact {
+      0% { transform: scale(1.45) rotate(-10deg); }
+      65% { transform: scale(0.92) rotate(-3deg); }
+      100% { transform: scale(1) rotate(-4deg); }
+    }
+
+    .pr-seal-row {
+      grid-column: 1 / -1;
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 800;
+      color: var(--vermilion); letter-spacing: 0.08em;
+      padding: 2px 4px 0;
+    }
+
+    .add-row-btn {
+      width: 100%; height: 32px; margin-top: 8px;
+      border: 1px dashed var(--rule-strong); background: var(--well);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2);
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+    }
+
+    /* =========================================================================
+       5. SANCTUARY 5-LAYER PARALLAX STAGE & EDITORIAL LISTS
+       ========================================================================= */
+    .section-pad { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .field {
+      width: 100%; height: 40px; padding: 0 11px;
+      background: var(--well); border: 1.5px solid var(--rule);
+      font-size: 14px; color: var(--ink); outline: none;
+    }
+    .field:focus { border-color: var(--vermilion); background: var(--surface); }
+
+    .comp-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .comp-tab {
+      background: var(--surface); border: 1.5px solid var(--rule);
+      padding: 8px 4px; text-align: center;
+      font-family: var(--font-display); font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.04em; color: var(--ink-2);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .comp-tab.active {
+      border-color: var(--vermilion); background: var(--vermilion-tint); color: var(--ink);
+      box-shadow: inset 0 2px 0 var(--vermilion);
+    }
+
+    .diorama-frame {
+      position: relative;
+      border: 2px solid var(--rule-strong);
+      box-shadow: inset 0 0 0 3px var(--gold), var(--shadow-frame);
+      background: #0F0D0B;
+      aspect-ratio: 16 / 11;
+      width: 100%;
+      overflow: hidden;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+    .diorama-frame:active { cursor: grabbing; }
+    .diorama-frame canvas { width: 100%; height: 100%; display: block; }
+
+    .diorama-hud-top {
+      position: absolute; top: 8px; left: 8px; right: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      pointer-events: none;
+    }
+    .diorama-hud-top > * { pointer-events: auto; }
+    .diorama-hud-bot {
+      position: absolute; bottom: 8px; left: 8px; right: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      pointer-events: none;
+    }
+    .diorama-hud-bot > * { pointer-events: auto; }
+    .hud-chip {
+      padding: 3px 7px;
+      background: rgba(18, 15, 12, 0.78);
+      border: 1px solid rgba(201, 155, 59, 0.55);
+      color: #FAF5EA;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .stage-btn {
+      padding: 3px 6px;
+      background: rgba(18, 15, 12, 0.76);
+      border: 1px solid rgba(250, 245, 234, 0.28);
+      color: #FAF5EA;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 800;
+    }
+    .stage-btn.active { background: var(--vermilion); border-color: #FAF5EA; }
+
+    .lineage-plaque {
+      border-left: 3px solid var(--gold);
+      background: var(--well);
+      padding: 8px 11px;
+      font-size: 13px;
+      line-height: 1.35;
+      color: var(--ink-2);
+    }
+    .lineage-plaque strong { color: var(--ink); font-family: var(--font-display); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .list-ledger { background: var(--surface); border: 1.5px solid var(--rule-strong); }
+    .list-row {
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; border-bottom: 1px solid var(--rule);
+    }
+    .list-row:last-child { border-bottom: none; }
+
+    .seg { display: inline-flex; border: 1px solid var(--rule-strong); background: var(--well); }
+    .seg-btn {
+      padding: 5px 9px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      color: var(--ink-2); text-transform: uppercase;
+    }
+    .seg-btn.active { background: var(--ink); color: var(--bg); }
+
+    .chip-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto; padding: 5px 10px;
+      border: 1px solid var(--rule-strong); background: var(--well);
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      text-transform: uppercase; color: var(--ink-2);
+    }
+    .chip.active { background: var(--vermilion); border-color: var(--vermilion-dark); color: #FAF5EA; }
+
+    /* =========================================================================
+       6. REST BAR, BOOK-TAB BOTTOM NAV, SHEETS & VFX OVERLAYS
+       ========================================================================= */
+    .rest-bar {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: calc(62px + env(safe-area-inset-bottom)); width: min(100%, 480px);
+      z-index: 35; background: var(--surface);
+      border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.22);
+    }
+    .rest-prog { height: 3px; background: var(--vermilion); transition: width 0.3s linear; }
+    .rest-inner { padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .bottom-nav {
+      position: fixed; left: 50%; transform: translateX(-50%); bottom: 0;
+      width: min(100%, 480px); z-index: 40;
+      background: var(--surface);
+      border-top: 2px solid var(--rule-strong);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-tab {
+      height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; color: var(--ink-2); position: relative;
+      font-family: var(--font-display); font-size: 10px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      border-right: 1px solid var(--rule);
+    }
+    .nav-tab:last-child { border-right: none; }
+    .nav-tab.active { color: var(--vermilion); background: var(--vermilion-tint); }
+    .nav-tab.active::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--vermilion);
+    }
+
+    .sheet-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: var(--overlay);
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .sheet-panel {
+      width: min(100%, 480px); max-height: 88dvh;
+      background: var(--bg);
+      border-top: 2px solid var(--rule-strong);
+      display: flex; flex-direction: column; overflow: hidden;
+      padding-bottom: env(safe-area-inset-bottom);
+      animation: slideUp 0.2s ease-out;
+    }
+    @keyframes slideUp { from { transform: translateY(36px); opacity: 0.5; } to { transform: translateY(0); opacity: 1; } }
+    .sheet-head {
+      padding: 13px 16px; background: var(--surface);
+      border-bottom: 1.5px solid var(--rule-strong);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .sheet-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 11px; }
+    .action-item {
+      width: 100%; padding: 12px 14px; background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: var(--font-display); font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em;
+    }
+    .action-item.danger { color: var(--vermilion); border-color: var(--vermilion); }
+
+    #microVfxCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 115; }
+
+    .xp-float {
+      position: fixed; z-index: 120; pointer-events: none;
+      font-family: var(--font-mono); font-size: 12.5px; font-weight: 800;
+      color: var(--vermilion);
+      text-shadow: 0 1px 0 var(--bg);
+      animation: floatUp 0.9s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+      30% { opacity: 1; transform: translate(-50%, -14px) scale(1.1); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(0.95); }
+    }
+
+    .theater-overlay {
+      position: fixed; inset: 0; z-index: 100; background: #0B0908;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #theaterCanvas { width: 100%; height: 100%; max-width: 520px; display: block; }
+    .theater-hud {
+      position: absolute; inset: 0; pointer-events: none;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: calc(18px + env(safe-area-inset-top)) 18px calc(26px + env(safe-area-inset-bottom));
+      max-width: 520px; margin: 0 auto;
+    }
+    .theater-top { display: flex; justify-content: flex-end; pointer-events: auto; }
+    .theater-banner {
+      text-align: center; padding: 14px 18px;
+      background: rgba(18, 15, 12, 0.84);
+      border: 1.5px solid var(--gold-bright);
+      box-shadow: inset 0 0 0 3px rgba(201, 155, 59, 0.25);
+    }
+
+    .barbell-diag {
+      display: flex; align-items: center; justify-content: center; height: 82px;
+      background: var(--well); border: 1.5px solid var(--rule-strong); padding: 0 12px; overflow-x: auto;
+    }
+
+    .toast {
+      position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 50%;
+      transform: translate(-50%, -16px); z-index: 130; opacity: 0; pointer-events: none;
+      transition: opacity 0.18s, transform 0.2s var(--spring);
+      background: var(--ink); color: var(--bg);
+      border: 1.5px solid var(--gold);
+      padding: 9px 15px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.04em; max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <canvas id="microVfxCanvas"></canvas>
+
+  <div class="app-shell">
+    <div id="tabWorkout"></div>
+    <div id="tabRoutines" class="hidden"></div>
+    <div id="tabHistory" class="hidden"></div>
+    <div id="tabSanctuary" class="hidden"></div>
+
+    <!-- Sticky Rest Timer Bar -->
+    <div id="restBar" class="rest-bar hidden">
+      <div id="restProg" class="rest-prog" style="width:100%"></div>
+      <div class="rest-inner">
+        <div style="min-width:0">
+          <div id="restTime" class="mono" style="font-size:17px;font-weight:800;color:var(--vermilion)">01:30</div>
+          <div id="restLbl" class="truncate" style="font-size:12px;color:var(--ink-2)">Rest Interval</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px">
+          <button type="button" class="btn-seal btn-seal-xs btn-well mono" onclick="adjustRest(-15)">-15s</button>
+          <button type="button" class="btn-seal btn-seal-xs btn-well mono" onclick="adjustRest(15)">+15s</button>
+          <button type="button" class="btn-seal btn-seal-xs btn-vermilion" onclick="stopRest()">Skip</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-Tab Engraved Book Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Grimoire navigation">
+      <button type="button" class="nav-tab active" data-tab="workout" onclick="switchTab('workout')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M4 19.5V4.5A1.5 1.5 0 0 1 5.5 3H20v18H5.5A1.5 1.5 0 0 1 4 19.5Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+        <span>Ledger</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="routines" onclick="switchTab('routines')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M8 3h11v14a3 3 0 0 1-3 3H5V6a3 3 0 0 1 3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>
+        <span>Scrolls</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="history" onclick="switchTab('history')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <span>Chronicle</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="sanctuary" onclick="switchTab('sanctuary')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M12 2L4 7v10l8 5 8-5V7l-8-5Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Sanctuary</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Reusable Editorial Bottom Sheet -->
+  <div id="sheetBackdrop" class="sheet-backdrop hidden" onclick="if(event.target===this) closeSheet()">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <div id="sheetTitle" class="serif-cap truncate" style="font-size:14px;font-weight:700">Menu</div>
+        <button type="button" class="icon-seal" onclick="closeSheet()" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="sheetBody" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Painterly Celebration Theater -->
+  <div id="theaterOverlay" class="theater-overlay hidden">
+    <canvas id="theaterCanvas"></canvas>
+    <div class="theater-hud">
+      <div class="theater-top">
+        <button type="button" class="btn-seal btn-seal-xs btn-gold" onclick="endTheater()">Skip &#9656;</button>
+      </div>
+      <div class="theater-banner">
+        <div id="theaterSub" class="label-cap" style="color:var(--gold-bright)">WORKOUT SEALED</div>
+        <div id="theaterMain" class="serif-cap" style="font-size:17px;font-weight:800;margin-top:4px;color:#FAF5EA">Nine Dragons Ink-Fire Roar</div>
+      </div>
+    </div>
+  </div>
+
+  <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+  <div id="toastEl" class="toast"></div>
+
+  <script>
+    /* =========================================================================
+       1. CONSTANTS, INLINE INK SVGS, WEB AUDIO SOUNDSCAPE & HELPERS
+       ========================================================================= */
+    const STORAGE_KEY = 'mythiclift_grimoire_v1';
+    const EXDB_CACHE_KEY = 'mythiclift_exdb_v1';
+    const FOURTEEN_DAYS_MS = 14 * 24 * 60 * 60 * 1000;
+
+    const ICONS = {
+      flame: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.8 4-3 6-3 10a3.5 3.5 0 0 0 7 0c0-2-.9-3.6-1.8-4.8C17.8 8.8 20 12 20 15.5A8 8 0 0 1 4 15.5C4 10.6 7.5 6.3 12 2Z"/></svg>',
+      shield: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.1c0 5 3.4 9.7 8 10.9 4.6-1.2 8-5.9 8-10.9V5l-8-3Z"/></svg>',
+      sealCheck: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><polyline points="20 6 9 17 4 12"/></svg>',
+      plus: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+      more: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>',
+      calc: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><rect x="4" y="2" width="16" height="20"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>',
+      soundOn: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>',
+      soundOff: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>',
+      trash: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>',
+      swap: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><polyline points="17 1 21 5 17 9"/><path d="M3 11V5h18"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v6H3"/></svg>',
+      chevRight: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><polyline points="9 18 15 12 9 6"/></svg>'
+    };
+
+    function uid(p = 'id') { return `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`; }
+    function normName(s) { return (s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function toKg(v, u) { const n = parseFloat(v); return isNaN(n) || n <= 0 ? 0 : (u === 'lbs' ? n / 2.20462 : n); }
+    function fromKg(kg, u) { return !kg ? 0 : (u === 'lbs' ? Math.round(kg * 2.20462) : Math.round(kg * 10) / 10); }
+    function fmtW(kg, u) { return `${fromKg(kg, u)} ${u}`; }
+    function todayKey(d = new Date()) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+    function pct(val, target) { return Math.min(100, Math.round(((val || 0) / target) * 100)); }
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+    function playSound(type) {
+      if (!state.soundOn) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = new AC();
+        const now = ctx.currentTime;
+        if (type === 'set') {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(340, now);
+          o.frequency.exponentialRampToValueAtTime(140, now + 0.065);
+          g.gain.setValueAtTime(0.18, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.09);
+        } else if (type === 'pr') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(f, now + i * 0.075);
+            g.gain.setValueAtTime(0.001, now + i * 0.075);
+            g.gain.exponentialRampToValueAtTime(0.13, now + i * 0.075 + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.0005, now + i * 0.075 + 0.42);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(now + i * 0.075); o.stop(now + i * 0.075 + 0.44);
+          });
+        } else if (type === 'victory' || type === 'impact') {
+          [110, 165, 220, 330, 440].forEach((f, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = i === 0 ? 'sine' : 'triangle';
+            o.frequency.setValueAtTime(f, now);
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.exponentialRampToValueAtTime(i === 0 ? 0.16 : 0.06, now + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0005, now + 1.15);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(now); o.stop(now + 1.2);
+          });
+        } else if (type === 'shield' || type === 'restDone' || type === 'pet') {
+          const freqs = type === 'shield' ? [392, 523.25] : type === 'restDone' ? [587.33, 880] : [523.25, 659.25];
+          freqs.forEach((f, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(f, now + i * 0.09);
+            g.gain.setValueAtTime(0.1, now + i * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.09 + 0.28);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.3);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function spawnXpFloat(x, y, text, color = '#B22222') {
+      const el = document.createElement('div');
+      el.className = 'xp-float';
+      el.textContent = text;
+      el.style.left = `${x}px`; el.style.top = `${y}px`; el.style.color = color;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 920);
+    }
+
+    /* =========================================================================
+       2. COMPANIONS, ARTIST LINEAGE & SEPARATE EVOLUTION MECHANICS
+       ========================================================================= */
+    const PIGMENTS = {
+      dragon: {
+        base:      { ink:'#1A110E', body1:'#A82518', body2:'#D64527', belly:'#E8C48E', horn:'#D4A346', glow:'#F5B041', sky1:'#241614', sky2:'#4D231B', moon:'#B22222', mist:'rgba(242,233,216,0.22)' },
+        inferno:   { ink:'#1C0B09', body1:'#C92A14', body2:'#FF6B24', belly:'#FFE3A3', horn:'#FFE07D', glow:'#FFF2A6', sky1:'#290F0B', sky2:'#6E2212', moon:'#FF5722', mist:'rgba(255,196,120,0.24)' },
+        obsidian:  { ink:'#0C0E14', body1:'#222938', body2:'#3B4A63', belly:'#9EB8D4', horn:'#5EC2E6', glow:'#8BE0FF', sky1:'#0E131D', sky2:'#223045', moon:'#5EC2E6', mist:'rgba(158,184,212,0.2)' },
+        stormfang: { ink:'#101524', body1:'#1E3563', body2:'#3A65AD', belly:'#E8D5A3', horn:'#E5BC63', glow:'#F7E08B', sky1:'#0E182B', sky2:'#263E6B', moon:'#E5BC63', mist:'rgba(210,224,245,0.22)' }
+      },
+      qilin: {
+        base:      { ink:'#12211C', body1:'#195E47', body2:'#2C8F6E', belly:'#E8DCB8', horn:'#C99B3B', glow:'#6CE0B2', sky1:'#192B2E', sky2:'#355956', moon:'#E8D29B', mist:'rgba(232,220,184,0.22)' },
+        jade_emp:  { ink:'#0E1F18', body1:'#146B53', body2:'#38B389', belly:'#F5E8C4', horn:'#E5BC63', glow:'#F5D97E', sky1:'#122624', sky2:'#2E5E54', moon:'#F5D97E', mist:'rgba(245,232,196,0.25)' },
+        lotus:     { ink:'#24111D', body1:'#7A2650', body2:'#C25184', belly:'#F7DFEA', horn:'#38A89D', glow:'#F7A8C8', sky1:'#261421', sky2:'#572B47', moon:'#F7D6E4', mist:'rgba(247,214,228,0.22)' }
+      },
+      kunpeng: {
+        base:      { ink:'#0D1B2A', body1:'#1B4965', body2:'#31789E', belly:'#E5C992', horn:'#D4A346', glow:'#7FD1E8', sky1:'#0C2136', sky2:'#22577A', moon:'#E8C57B', mist:'rgba(229,201,146,0.22)' },
+        prismatic: { ink:'#151029', body1:'#3A2D7A', body2:'#6C5CE7', belly:'#F7E4B2', horn:'#E5BC63', glow:'#FF9FF3', sky1:'#1A1336', sky2:'#483482', moon:'#F7D794', mist:'rgba(247,228,178,0.24)' },
+        abyssal:   { ink:'#06141B', body1:'#0E404F', body2:'#1F7A8C', belly:'#B8E6E0', horn:'#5EEAD4', glow:'#99F6E4', sky1:'#06161F', sky2:'#144352', moon:'#99F6E4', mist:'rgba(153,246,228,0.2)' }
+      },
+      unicorn: {
+        base:      { ink:'#1A1529', body1:'#C8C2D6', body2:'#F2EDF7', belly:'#FFFFFF', horn:'#D4A346', glow:'#C99B3B', sky1:'#131229', sky2:'#2A2752', moon:'#F0DFB4', mist:'rgba(240,223,180,0.18)' },
+        supernova: { ink:'#1E122B', body1:'#DFC7F2', body2:'#FFF8E7', belly:'#FFFFFF', horn:'#F0C451', glow:'#FFE382', sky1:'#1A102E', sky2:'#3E2563', moon:'#FFE382', mist:'rgba(255,227,130,0.22)' },
+        moonbeam:  { ink:'#0E182B', body1:'#A7C4E0', body2:'#EBF5FF', belly:'#FFFFFF', horn:'#7DD3FC', glow:'#BAE6FD', sky1:'#0B1426', sky2:'#1E3557', moon:'#E0F2FE', mist:'rgba(186,230,253,0.22)' }
+      }
+    };
+
+    const COMPANIONS = {
+      dragon: {
+        id: 'dragon', name: 'Crimson Dragon', short: 'Dragon',
+        lineage: 'Chen Rong (Nine Dragons Scroll) × Yoshitaka Amano',
+        evoRule: 'Max Strength & All-Time PRs (Big-3 Total + PRs × 45)',
+        stages: ['Cinnabar Egg', 'Ember Hatchling', 'Iron-Scroll Drake', 'Storm Wyrm', 'Nine-Dragons Sovereign'],
+        evoThresholds: [0, 120, 260, 420, 620],
+        forms: [
+          { id: 'base', name: 'Cinnabar Ink', req: null },
+          { id: 'inferno', name: 'Inferno Gold', req: 'd_inferno' },
+          { id: 'obsidian', name: 'Obsidian Azure', req: 'd_obsidian' },
+          { id: 'stormfang', name: 'Stormfang', req: 'd_storm' }
+        ],
+        quotes: {
+          start: 'Load the iron with intent. Every heavy PR deepens my cinnabar scales.',
+          mid: 'Steady breath, crisp lockout. Mechanical tension forges the sovereign.',
+          last: 'Final movement on the ledger. Seal it and awaken the storm clouds.',
+          pr: 'ALL-TIME RECORD! Molten gold surges through my scales!',
+          rest: 'Even the Nine-Dragons Sovereign rests between storms. Stamp your Jade Shield.'
+        },
+        achievements: [
+          { id: 'd_inferno', name: 'Inferno Gold Pigment', reqKg: '100 kg Bench Press', reqLbs: '225 lb Bench Press', check: m => pct(m.benchKg, 100), best: (m, u) => fmtW(m.benchKg, u) },
+          { id: 'd_obsidian', name: 'Obsidian Azure Pigment', reqKg: '140 kg Hack Squat or Squat', reqLbs: '315 lb Hack Squat or Squat', check: m => pct(m.squatKg, 140), best: (m, u) => fmtW(m.squatKg, u) },
+          { id: 'd_storm', name: 'Stormfang Pigment', reqKg: '140 kg RDL or 180 kg Deadlift', reqLbs: '315 lb RDL or 405 lb Deadlift', check: m => Math.max(pct(m.rdlKg, 140), pct(m.deadliftKg, 180)), best: (m, u) => fmtW(Math.max(m.rdlKg, m.deadliftKg), u) },
+          { id: 'd_frost', name: 'Gilded Antler Crest', reqKg: '60 kg OHP or +25 kg Pull-Up', reqLbs: '135 lb OHP or +55 lb Pull-Up', check: m => Math.max(pct(m.ohpKg, 60), pct(m.pullupKg, 25)), best: (m, u) => fmtW(Math.max(m.ohpKg, m.pullupKg), u) },
+          { id: 'd_solar', name: 'Nine-Clouds Mandate', reqKg: '380 kg Big-3 Combined Total', reqLbs: '840 lb Big-3 Combined Total', check: m => pct(m.big3Kg, 380), best: (m, u) => fmtW(m.big3Kg, u) },
+          { id: 'd_void', name: 'Imperial Iron Hoard', reqKg: '100,000 kg Lifetime Tonnage', reqLbs: '220,000 lb Lifetime Tonnage', check: m => pct(m.lifetimeVolKg, 100000), best: (m, u) => `${fromKg(m.lifetimeVolKg, u).toLocaleString()} ${u}` }
+        ]
+      },
+      qilin: {
+        id: 'qilin', name: 'Sacred Qilin', short: 'Qilin',
+        lineage: 'Qiu Ying (Ming Dynasty Gongbi Mineral Scrolls)',
+        evoRule: 'Streak Purity & Balance (Best Streak × 2 + Completed Sessions)',
+        stages: ['Jade Relic', 'Lotus Fawn', 'Malachite Kirin', 'Cloud-Strider', 'Imperial Gongbi Qilin'],
+        evoThresholds: [0, 3, 7, 14, 28],
+        forms: [
+          { id: 'base', name: 'Malachite Jade', req: null },
+          { id: 'jade_emp', name: 'Jade Emperor', req: 'q_jade' },
+          { id: 'lotus', name: 'Peony Lotus', req: 'q_lotus' }
+        ],
+        quotes: {
+          start: 'Balance across push, pull, and legs invites auspicious strength.',
+          mid: 'Measured eccentrics, unbroken rhythm—every seal honors the scroll.',
+          last: 'One movement remains. Complete the ritual with quiet precision.',
+          pr: 'AUSPICIOUS RECORD! Golden xiangyun clouds gather beneath our hooves!',
+          rest: 'True discipline respects recovery. Stamp your Jade Rest Shield.'
+        },
+        achievements: [
+          { id: 'q_jade', name: 'Jade Emperor Pigment', reqKg: 'Balanced: 80 Bench + 120 Squat + 120 Hinge', reqLbs: 'Balanced: 175/265/265 lb', check: m => Math.round((pct(m.benchKg,80) + pct(m.squatKg,120) + pct(m.hingeKg,120)) / 3), best: (m, u) => `${fromKg(m.benchKg,u)}/${fromKg(m.squatKg,u)}/${fromKg(m.hingeKg,u)} ${u}` },
+          { id: 'q_lotus', name: 'Peony Lotus Pigment', reqKg: '100 kg Bench + 140 kg Squat/Hack', reqLbs: '225 lb Bench + 315 lb Squat', check: m => Math.round((pct(m.benchKg,100) + pct(m.squatKg,140)) / 2), best: (m, u) => `${fromKg(m.benchKg,u)} / ${fromKg(m.squatKg,u)} ${u}` },
+          { id: 'q_antler', name: 'Golden Antler Crown', reqKg: '100 kg Row or +25 kg Pull-Up', reqLbs: '220 lb Row or +55 lb Pull-Up', check: m => Math.max(pct(m.rowKg, 100), pct(m.pullupKg, 25)), best: (m, u) => fmtW(Math.max(m.rowKg, m.pullupKg), u) },
+          { id: 'q_flame', name: 'Unbroken Incense', reqKg: '14-Day Unbroken Streak', reqLbs: '14-Day Unbroken Streak', check: m => pct(m.bestStreak, 14), best: m => `${m.bestStreak} / 14 days` },
+          { id: 'q_temple', name: 'Temple Guardian', reqKg: '30 Completed Workouts', reqLbs: '30 Completed Workouts', check: m => pct(m.sessions, 30), best: m => `${m.sessions} / 30 workouts` },
+          { id: 'q_harmony', name: 'Celestial Harmony', reqKg: '150,000 kg Lifetime Tonnage', reqLbs: '330,000 lb Lifetime Tonnage', check: m => pct(m.lifetimeVolKg, 150000), best: (m, u) => `${fromKg(m.lifetimeVolKg, u).toLocaleString()} ${u}` }
+        ]
+      },
+      kunpeng: {
+        id: 'kunpeng', name: 'Kun Peng', short: 'Kun Peng',
+        lineage: 'Zhang Daqian (Splashed-Ink Mineral Wash) × Hokusai Waves',
+        evoRule: 'Cumulative Tonnage (Ocean Leviathan Kun → Sky-Soaring Peng)',
+        stages: ['Abyssal Pearl', 'Leviathan Kun', 'Tidebreaker', 'Firmament Peng', 'Sovereign of Nine Heavens'],
+        evoThresholds: [0, 3500, 12000, 25000, 75000],
+        forms: [
+          { id: 'base', name: 'Pocai Azure', req: null },
+          { id: 'prismatic', name: 'Prismatic Cloud', req: 'k_abyss' },
+          { id: 'abyssal', name: 'Abyssal Teal', req: 'k_ocean' }
+        ],
+        quotes: {
+          start: 'Accumulate tonnage! From the dark northern sea to the rainbow firmament.',
+          mid: 'The tide swells with every set. Our wings gather beneath the surface.',
+          last: 'Break the waves! One final exercise to soar across nine myriad li.',
+          pr: 'FIRMAMENT RECORD! Iridescent rainbow clouds billow across the sky!',
+          rest: 'Still waters precede the great ascent. Stamp your Jade Rest Shield.'
+        },
+        achievements: [
+          { id: 'k_abyss', name: 'Prismatic Cloud Pigment', reqKg: '8,000 kg Volume in One Workout', reqLbs: '17,600 lb in One Workout', check: m => pct(m.bestSessionVolKg, 8000), best: (m, u) => `${fromKg(m.bestSessionVolKg, u).toLocaleString()} ${u}` },
+          { id: 'k_ocean', name: 'Abyssal Teal Pigment', reqKg: '140 kg Hack Squat or Squat', reqLbs: '315 lb Hack Squat or Squat', check: m => pct(m.squatKg, 140), best: (m, u) => fmtW(m.squatKg, u) },
+          { id: 'k_surface', name: 'Wave Breaker', reqKg: '140 kg RDL or 180 kg Deadlift', reqLbs: '315 lb RDL or 405 lb Deadlift', check: m => Math.max(pct(m.rdlKg, 140), pct(m.deadliftKg, 180)), best: (m, u) => fmtW(Math.max(m.rdlKg, m.deadliftKg), u) },
+          { id: 'k_flight', name: 'Nine-Myriad-Li Flight', reqKg: '100,000 kg Lifetime Tonnage', reqLbs: '220,000 lb Lifetime Tonnage', check: m => pct(m.lifetimeVolKg, 100000), best: (m, u) => `${fromKg(m.lifetimeVolKg, u).toLocaleString()} ${u}` },
+          { id: 'k_rainbow', name: 'Rainbow Gale', reqKg: '20 Workouts & 7-Day Streak', reqLbs: '20 Workouts & 7-Day Streak', check: m => Math.round((pct(m.sessions,20) + pct(m.bestStreak,7)) / 2), best: m => `${m.sessions}w · ${m.bestStreak}d` },
+          { id: 'k_roc', name: 'Firmament Sovereign', reqKg: '400 kg Combined Big-3 Total', reqLbs: '880 lb Combined Big-3', check: m => pct(m.big3Kg, 400), best: (m, u) => fmtW(m.big3Kg, u) }
+        ]
+      },
+      unicorn: {
+        id: 'unicorn', name: 'Starlight Unicorn', short: 'Unicorn',
+        lineage: 'Alphonse Mucha (Art Nouveau Halo) × Kay Nielsen',
+        evoRule: 'Working-Set & Rep Mastery (Total Sets + PRs × 5)',
+        stages: ['Astral Seed', 'Silvermane', 'Mooncrest', 'Zodiac Charger', 'Celestial Alicorn'],
+        evoThresholds: [0, 12, 40, 100, 220],
+        forms: [
+          { id: 'base', name: 'Astral Silver', req: null },
+          { id: 'supernova', name: 'Supernova Gold', req: 'u_horn' },
+          { id: 'moonbeam', name: 'Moonbeam', req: 'u_moon' }
+        ],
+        quotes: {
+          start: 'Clean reps, gilded precision. Hit the top of your target range.',
+          mid: 'Every stamped set weaves another gold filament into our tapestry.',
+          last: 'One final exercise—seal the ledger and illuminate the zodiac.',
+          pr: 'CELESTIAL RECORD! The golden sunburst halo blazes overhead!',
+          rest: 'Rest preserves the constellation. Stamp your Jade Rest Shield.'
+        },
+        achievements: [
+          { id: 'u_horn', name: 'Supernova Gold Pigment', reqKg: '100 kg Bench Press', reqLbs: '225 lb Bench Press', check: m => pct(m.benchKg, 100), best: (m, u) => fmtW(m.benchKg, u) },
+          { id: 'u_moon', name: 'Moonbeam Pigment', reqKg: '80 kg Incline Press or 60 kg OHP', reqLbs: '175 lb Incline or 135 lb OHP', check: m => Math.max(pct(m.inclineKg, 80), pct(m.ohpKg, 60)), best: (m, u) => fmtW(Math.max(m.inclineKg, m.ohpKg), u) },
+          { id: 'u_mane', name: 'Constellation Mane', reqKg: '250 Total Working Sets Logged', reqLbs: '250 Total Working Sets Logged', check: m => pct(m.totalSets, 250), best: m => `${m.totalSets} / 250 sets` },
+          { id: 'u_hooves', name: 'Filigree Hooves', reqKg: '120 kg Squat/Hack + 120 kg RDL/DL', reqLbs: '265 lb Squat + 265 lb Hinge', check: m => Math.round((pct(m.squatKg,120) + pct(m.hingeKg,120)) / 2), best: (m, u) => `${fromKg(m.squatKg,u)} / ${fromKg(m.hingeKg,u)} ${u}` },
+          { id: 'u_streak', name: 'Astral Consistency', reqKg: '21-Day Streak Crown', reqLbs: '21-Day Streak Crown', check: m => pct(m.bestStreak, 21), best: m => `${m.bestStreak} / 21 days` },
+          { id: 'u_alicorn', name: 'Radiant Tapestry', reqKg: '40 Completed Workouts', reqLbs: '40 Completed Workouts', check: m => pct(m.sessions, 40), best: m => `${m.sessions} / 40 workouts` }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       3. LIVE 5-LAYER DEVICE-TILT GYROSCOPE PARALLAX ENGINE
+       ========================================================================= */
+    const tilt = {
+      targetX: 0, targetY: 0,
+      curX: 0, curY: 0,
+      degX: 0,
+      zeroGamma: 0, zeroBeta: 45,
+      sensorActive: false,
+      needsIosPerm: (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function'),
+      dragging: false
+    };
+
+    function handleDeviceOrientation(e) {
+      if (e.gamma === null && e.beta === null) return;
+      tilt.sensorActive = true;
+      const g = clamp((e.gamma || 0) - tilt.zeroGamma, -40, 40);
+      const b = clamp((e.beta || 45) - tilt.zeroBeta, -30, 30);
+      tilt.degX = Math.round(g);
+      tilt.targetX = g / 40;
+      tilt.targetY = b / 30;
+    }
+
+    function bindTiltSensor() {
+      if (tilt.sensorActive) return;
+      window.addEventListener('deviceorientation', handleDeviceOrientation, true);
+    }
+
+    if (!tilt.needsIosPerm && typeof DeviceOrientationEvent !== 'undefined') {
+      bindTiltSensor();
+    }
+
+    window.requestTiltPermission = async function() {
+      try {
+        if (tilt.needsIosPerm) {
+          const res = await DeviceOrientationEvent.requestPermission();
+          if (res === 'granted') {
+            bindTiltSensor();
+            tilt.needsIosPerm = false;
+            showToast('Gyroscope Tilt Enabled!');
+            renderCurrentTab();
+          } else {
+            showToast('Tilt permission denied — drag canvas to parallax');
+          }
+        } else {
+          bindTiltSensor();
+          showToast('Tilt sensor active');
+        }
+      } catch (err) {
+        showToast('Drag horizontally across the diorama to tilt');
+      }
+    };
+
+    window.recalibrateTilt = function() {
+      tilt.zeroGamma = tilt.degX + tilt.zeroGamma;
+      tilt.targetX = 0; tilt.targetY = 0; tilt.degX = 0;
+      showToast('Parallax horizon recalibrated');
+    };
+
+    function attachPointerParallax(el) {
+      if (!el || el._pBound) return;
+      el._pBound = true;
+      const updateFromClient = (cx, cy) => {
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const nx = clamp(((cx - r.left) / r.width) * 2 - 1, -1, 1);
+        const ny = clamp(((cy - r.top) / r.height) * 2 - 1, -1, 1);
+        tilt.targetX = nx;
+        tilt.targetY = ny * 0.65;
+        tilt.degX = Math.round(nx * 36);
+      };
+      el.addEventListener('pointermove', e => {
+        if (e.pointerType === 'mouse' || tilt.dragging) updateFromClient(e.clientX, e.clientY);
+      });
+      el.addEventListener('pointerdown', e => { tilt.dragging = true; updateFromClient(e.clientX, e.clientY); });
+      window.addEventListener('pointerup', () => { tilt.dragging = false; });
+      el.addEventListener('pointerleave', () => { if (!tilt.sensorActive) { tilt.targetX = 0; tilt.targetY = 0; tilt.degX = 0; } });
+    }
+
+    /* =========================================================================
+       4. PAINTERLY HiDPI CANVAS 2D ENGINE — 5-LAYER PARALLAX + 4 COMPANIONS
+       ========================================================================= */
+    function sizeHiDpi(canvas) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(10, Math.round(rect.width)), h = Math.max(10, Math.round(rect.height));
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function drawInkCloud(ctx, x, y, r, fill, stroke) {
+      ctx.save();
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.arc(x + r * 0.85, y - r * 0.2, r * 0.78, 0, Math.PI * 2);
+      ctx.arc(x - r * 0.85, y + r * 0.08, r * 0.72, 0, Math.PI * 2);
+      ctx.arc(x + r * 1.55, y + r * 0.15, r * 0.58, 0, Math.PI * 2);
+      ctx.fill();
+      if (stroke) {
+        ctx.strokeStyle = stroke; ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(x, y, r, Math.PI * 1.1, Math.PI * 1.9);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawStar(ctx, x, y, r, color) {
+      ctx.save();
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x, y - r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.quadraticCurveTo(x, y, x, y + r);
+      ctx.quadraticCurveTo(x, y, x - r, y);
+      ctx.quadraticCurveTo(x, y, x, y - r);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderParallaxDiorama(canvas, compId, stage, formId, t, compact = false) {
+      const { ctx, w, h } = sizeHiDpi(canvas);
+      const pal = (PIGMENTS[compId] || PIGMENTS.dragon)[formId] || PIGMENTS.dragon.base;
+      const px = tilt.curX * (compact ? 10 : 24);
+      const py = tilt.curY * (compact ? 5 : 12);
+
+      // LAYER 0 — FAR SKY & CELESTIAL DISC (-0.28x)
+      const ox0 = px * -0.28, oy0 = py * -0.28;
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, pal.sky1); sky.addColorStop(1, pal.sky2);
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+
+      const moonX = w * 0.74 + ox0, moonY = h * 0.28 + oy0, moonR = Math.min(w, h) * (compact ? 0.22 : 0.19);
+      const mg = ctx.createRadialGradient(moonX, moonY, moonR * 0.2, moonX, moonY, moonR * 1.7);
+      mg.addColorStop(0, pal.moon); mg.addColorStop(0.55, pal.moon + '88'); mg.addColorStop(1, 'transparent');
+      ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(moonX, moonY, moonR * 1.7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = pal.moon; ctx.beginPath(); ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2); ctx.fill();
+      if (compId === 'unicorn') {
+        ctx.fillStyle = pal.sky1; ctx.beginPath(); ctx.arc(moonX + moonR * 0.32, moonY - moonR * 0.1, moonR * 0.88, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // LAYER 1 — DISTANT INK MOUNTAINS & CLOUDS (+0.18x)
+      const ox1 = px * 0.18, oy1 = py * 0.18;
+      ctx.save();
+      ctx.fillStyle = 'rgba(14, 12, 10, 0.32)';
+      ctx.beginPath();
+      ctx.moveTo(-30 + ox1, h);
+      ctx.lineTo(w * 0.18 + ox1, h * 0.56 + oy1);
+      ctx.lineTo(w * 0.42 + ox1, h * 0.72 + oy1);
+      ctx.lineTo(w * 0.68 + ox1, h * 0.48 + oy1);
+      ctx.lineTo(w + 30 + ox1, h * 0.66 + oy1);
+      ctx.lineTo(w + 30, h);
+      ctx.closePath();
+      ctx.fill();
+      drawInkCloud(ctx, w * 0.22 + ox1 + Math.sin(t * 0.01) * 6, h * 0.34 + oy1, compact ? 10 : 18, pal.mist);
+      ctx.restore();
+
+      // LAYER 2 — MIDGROUND WAVES / RIDGE (+0.52x)
+      const ox2 = px * 0.52, oy2 = py * 0.52;
+      ctx.save();
+      if (compId === 'kunpeng') {
+        for (let row = 0; row < 2; row++) {
+          ctx.fillStyle = row === 0 ? 'rgba(27, 73, 101, 0.72)' : 'rgba(13, 27, 42, 0.88)';
+          ctx.beginPath(); ctx.moveTo(-40, h);
+          for (let x = -40; x <= w + 40; x += 24) {
+            const wy = h * (0.72 + row * 0.1) + Math.sin(x * 0.07 + t * 0.055 + row) * 7 + oy2;
+            ctx.lineTo(x + ox2, wy);
+          }
+          ctx.lineTo(w + 40, h); ctx.closePath(); ctx.fill();
+        }
+      } else {
+        ctx.fillStyle = 'rgba(14, 12, 10, 0.52)';
+        ctx.beginPath(); ctx.moveTo(-40 + ox2, h);
+        ctx.quadraticCurveTo(w * 0.5 + ox2, h * 0.76 + oy2, w + 40 + ox2, h * 0.85 + oy2);
+        ctx.lineTo(w + 40, h); ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+
+      // LAYER 3 — PAINTERLY MYTHICAL COMPANION (+0.85x)
+      const ox3 = px * 0.85, oy3 = py * 0.85;
+      ctx.save();
+      const sc = compact ? Math.min(w / 145, h / 100) : Math.min(w / 245, h / 168);
+      ctx.translate(w * 0.5 + ox3, h * 0.55 + oy3 + (compact ? 0 : petState.hopY));
+      drawPainterlyCompanion(ctx, compId, stage, pal, sc, t);
+      ctx.restore();
+
+      // LAYER 4 — FOREGROUND PARTICLES & GOLD-LEAF FOIL SHEEN (+1.28x)
+      const ox4 = px * 1.28, oy4 = py * 1.28;
+      ctx.save();
+      for (let i = 0; i < (compact ? 4 : 9); i++) {
+        const fx = ((i * 53 + t * (0.4 + (i % 3) * 0.15)) % (w + 40)) - 20 + ox4;
+        const fy = h * (0.2 + ((i * 31) % 60) / 100) + Math.sin(t * 0.05 + i) * 7 + oy4;
+        if (compId === 'unicorn') drawStar(ctx, fx, fy, compact ? 2.5 : 4, pal.glow);
+        else { ctx.fillStyle = pal.glow; ctx.globalAlpha = 0.65; ctx.beginPath(); ctx.arc(fx, fy, compact ? 1.5 : 2.3, 0, Math.PI * 2); ctx.fill(); }
+      }
+      ctx.restore();
+
+      // Diagonal Gold-Leaf Foil Specular Reflection sliding with device tilt
+      ctx.save();
+      const sheenX = w * 0.5 + tilt.curX * w * 0.55;
+      const sheen = ctx.createLinearGradient(sheenX - 65, 0, sheenX + 65, h);
+      sheen.addColorStop(0, 'rgba(255, 240, 190, 0)');
+      sheen.addColorStop(0.5, 'rgba(255, 240, 190, 0.13)');
+      sheen.addColorStop(1, 'rgba(255, 240, 190, 0)');
+      ctx.fillStyle = sheen;
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+    }
+
+    function drawPainterlyCompanion(ctx, compId, stage, pal, sc, t) {
+      ctx.save();
+      ctx.scale(sc, sc);
+      const breathe = Math.sin(t * 0.06) * 2.5;
+      const blink = (t % 210) > 203;
+
+      ctx.fillStyle = 'rgba(0,0,0,0.28)';
+      ctx.beginPath(); ctx.ellipse(0, 44, 34 + stage * 4, 8, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Stage 5 Imperial Halo behind all companions
+      if (stage >= 5) {
+        ctx.save();
+        ctx.strokeStyle = pal.glow; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(0, -6 + breathe * 0.4, 52, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath(); ctx.arc(0, -6 + breathe * 0.4, 58, t * 0.01, t * 0.01 + Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+
+      // STAGE 1: Species Relic / Egg
+      if (stage === 1) {
+        ctx.save(); ctx.translate(0, breathe);
+        const eg = ctx.createRadialGradient(-8, -10, 4, 0, 0, 34);
+        eg.addColorStop(0, pal.belly); eg.addColorStop(0.55, pal.body2); eg.addColorStop(1, pal.body1);
+        ctx.fillStyle = eg; ctx.strokeStyle = pal.ink; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(0, -32);
+        ctx.bezierCurveTo(24, -26, 26, 22, 0, 28);
+        ctx.bezierCurveTo(-26, 22, -24, -26, 0, -32);
+        ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = pal.glow; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(-10, -8); ctx.lineTo(-2, 2); ctx.lineTo(10, -4); ctx.stroke();
+        if (compId === 'unicorn') {
+          ctx.strokeStyle = pal.horn; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(0, 0, 38, t * 0.02, t * 0.02 + Math.PI * 1.6); ctx.stroke();
+        }
+        ctx.restore();
+        ctx.restore();
+        return;
+      }
+
+      if (compId === 'dragon') {
+        const segs = 12 + stage * 2;
+        const pts = [];
+        for (let i = 0; i <= segs; i++) {
+          const u = i / segs;
+          const x = -54 + u * 104;
+          const y = 16 - Math.sin(u * Math.PI * 1.85 + t * 0.055) * (16 + stage * 3) + breathe * 0.5;
+          pts.push({ x, y, r: Math.max(3.5, Math.sin(u * Math.PI) * (9 + stage * 1.8) + (u > 0.78 ? 5 : 0)) });
+        }
+        for (let i = 0; i < pts.length - 1; i++) {
+          const a = pts[i], b = pts[i + 1];
+          ctx.strokeStyle = pal.ink; ctx.lineWidth = a.r * 2 + 4; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          ctx.strokeStyle = i % 2 === 0 ? pal.body1 : pal.body2; ctx.lineWidth = a.r * 2;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          ctx.fillStyle = pal.horn;
+          ctx.beginPath(); ctx.arc(a.x, a.y - a.r * 0.85, 2.2 + stage * 0.3, 0, Math.PI * 2); ctx.fill();
+        }
+        const hd = pts[pts.length - 1];
+        ctx.save(); ctx.translate(hd.x, hd.y);
+        ctx.strokeStyle = pal.horn; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-4, -8); ctx.quadraticCurveTo(-16, -24, -22, -30); ctx.stroke();
+        if (stage >= 3) { ctx.beginPath(); ctx.moveTo(-12, -18); ctx.lineTo(-6, -28); ctx.stroke(); }
+        ctx.fillStyle = pal.body2; ctx.strokeStyle = pal.ink; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.ellipse(4, 0, 14, 10, -0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = pal.glow; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(14, 2); ctx.bezierCurveTo(28, -4 + Math.sin(t * 0.1) * 6, 34, 14, 42, 8); ctx.stroke();
+        if (!blink) { ctx.fillStyle = pal.glow; ctx.beginPath(); ctx.arc(7, -3, 2.8, 0, Math.PI * 2); ctx.fill(); }
+        if (stage >= 4) {
+          const px = 22, py = 20 + Math.sin(t * 0.09) * 3;
+          const pg = ctx.createRadialGradient(px, py, 1, px, py, 11);
+          pg.addColorStop(0, '#FFFFFF'); pg.addColorStop(0.5, pal.glow); pg.addColorStop(1, 'transparent');
+          ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(px, py, 11, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      } else if (compId === 'qilin') {
+        ctx.save(); ctx.translate(0, breathe);
+        ctx.strokeStyle = pal.horn; ctx.lineWidth = 6; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-26, 2); ctx.bezierCurveTo(-48, -10 + Math.sin(t * 0.08) * 5, -42, -30, -24, -26); ctx.stroke();
+        const legs = [[-18, 12, -26, 36], [-8, 12, -4, 34], [14, 10, 26, 26], [22, 10, 18, 36]];
+        legs.forEach(([x1, y1, x2, y2], idx) => {
+          const lift = idx === 2 ? Math.sin(t * 0.08) * 5 : 0;
+          ctx.strokeStyle = pal.body1; ctx.lineWidth = 4.5;
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2 + lift); ctx.stroke();
+          if (stage >= 3) { ctx.fillStyle = pal.glow; ctx.beginPath(); ctx.arc(x2, y2 + lift, 3.2, 0, Math.PI * 2); ctx.fill(); }
+        });
+        ctx.fillStyle = pal.body2; ctx.strokeStyle = pal.ink; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.ellipse(0, 6, 28, 14, -0.08, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(14, 0); ctx.quadraticCurveTo(22, -22, 28, -28); ctx.quadraticCurveTo(36, -24, 30, -10); ctx.lineTo(20, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(32, -26, 11, 7.5, 0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = pal.horn; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(26, -32); ctx.quadraticCurveTo(18, -48, 8, -50); ctx.stroke();
+        if (stage >= 3) { ctx.beginPath(); ctx.moveTo(19, -42); ctx.lineTo(24, -54); ctx.stroke(); }
+        if (!blink) { ctx.fillStyle = pal.glow; ctx.beginPath(); ctx.arc(34, -27, 2.3, 0, Math.PI * 2); ctx.fill(); }
+        if (stage >= 4) drawInkCloud(ctx, 0, 38, 14, pal.belly, pal.horn);
+        ctx.restore();
+      } else if (compId === 'kunpeng') {
+        ctx.save(); ctx.translate(0, breathe * 1.2);
+        if (stage <= 2) {
+          const sw = Math.sin(t * 0.07) * 6;
+          ctx.fillStyle = pal.body1; ctx.strokeStyle = pal.ink; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(-28, 0); ctx.quadraticCurveTo(-52, -18 + sw, -58, -6 + sw); ctx.quadraticCurveTo(-48, 6 + sw, -54, 18 + sw); ctx.quadraticCurveTo(-36, 10, -28, 0); ctx.fill(); ctx.stroke();
+          const bg = ctx.createLinearGradient(0, -20, 0, 20);
+          bg.addColorStop(0, pal.body2); bg.addColorStop(0.65, pal.body1); bg.addColorStop(1, pal.belly);
+          ctx.fillStyle = bg;
+          ctx.beginPath(); ctx.ellipse(4, 0, 38, 19, -0.05, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = pal.horn; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(36, 4); ctx.quadraticCurveTo(48, 12 + sw * 0.5, 54, 6); ctx.stroke();
+          if (!blink) { ctx.fillStyle = pal.glow; ctx.beginPath(); ctx.arc(28, -4, 2.8, 0, Math.PI * 2); ctx.fill(); }
+        } else {
+          const flap = Math.sin(t * 0.085) * 18;
+          const rCols = ['rgba(255,107,107,0.45)', 'rgba(254,202,87,0.45)', 'rgba(72,219,251,0.45)', 'rgba(162,155,254,0.45)'];
+          rCols.forEach((rc, i) => {
+            drawInkCloud(ctx, -46 - i * 8, 8 + (i - 1.5) * 7 + Math.sin(t * 0.07 + i) * 3, 10, rc);
+          });
+          ctx.fillStyle = pal.body2; ctx.strokeStyle = pal.ink; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(-6, -4); ctx.quadraticCurveTo(-36, -34 - flap, -62, -16 - flap); ctx.quadraticCurveTo(-36, -4, -10, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = pal.body1;
+          ctx.beginPath(); ctx.moveTo(4, -2); ctx.quadraticCurveTo(-18, -38 - flap * 0.85, -48, -26 - flap * 0.85); ctx.quadraticCurveTo(-24, 2, 0, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = pal.horn; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(-42, -22 - flap * 0.85); ctx.lineTo(-14, -12 - flap * 0.4); ctx.stroke();
+          ctx.fillStyle = pal.body2;
+          ctx.beginPath(); ctx.ellipse(8, 2, 24, 12, -0.18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(30, -8, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = pal.horn;
+          ctx.beginPath(); ctx.moveTo(38, -10); ctx.lineTo(50, -5); ctx.lineTo(38, -3); ctx.closePath(); ctx.fill(); ctx.stroke();
+          if (!blink) { ctx.fillStyle = pal.glow; ctx.beginPath(); ctx.arc(32, -10, 2.4, 0, Math.PI * 2); ctx.fill(); }
+        }
+        ctx.restore();
+      } else {
+        // Starlight Unicorn
+        ctx.save(); ctx.translate(0, breathe);
+        if (stage >= 4) {
+          const flap = Math.sin(t * 0.08) * 12;
+          ctx.fillStyle = pal.body2; ctx.strokeStyle = pal.horn; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(0, -2); ctx.quadraticCurveTo(-24, -42 - flap, -54, -20 - flap); ctx.quadraticCurveTo(-28, 2, -4, 8); ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+        ctx.strokeStyle = pal.horn; ctx.lineWidth = 3; ctx.lineCap = 'round';
+        for (let i = 0; i < 3; i++) {
+          ctx.beginPath(); ctx.moveTo(16 - i * 4, -22 + i * 4); ctx.bezierCurveTo(-4, -30, -18, -12, -34, -18 + i * 5); ctx.stroke();
+        }
+        ctx.strokeStyle = pal.body1; ctx.lineWidth = 4;
+        [[-18, 10, -24, 38], [-8, 10, -6, 38], [12, 8, 24, 24], [20, 10, 18, 38]].forEach(([x1, y1, x2, y2]) => {
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        });
+        ctx.fillStyle = pal.body2; ctx.strokeStyle = pal.ink; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(0, 6, 25, 12, -0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(12, 2); ctx.quadraticCurveTo(18, -22, 26, -30); ctx.quadraticCurveTo(33, -24, 26, -6); ctx.lineTo(18, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(30, -27, 10.5, 6.5, 0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = pal.horn;
+        ctx.beginPath(); ctx.moveTo(32, -32); ctx.lineTo(50, -54); ctx.lineTo(37, -29); ctx.closePath(); ctx.fill(); ctx.stroke();
+        drawStar(ctx, 50, -54, 5, '#FFFFFF');
+        if (!blink) { ctx.fillStyle = pal.glow; ctx.beginPath(); ctx.arc(32, -28, 2.1, 0, Math.PI * 2); ctx.fill(); }
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    /* =========================================================================
+       5. MICRO-VFX & FULL-SCREEN PAINTERLY CELEBRATION THEATER
+       ========================================================================= */
+    const microCanvas = document.getElementById('microVfxCanvas');
+    const microParticles = [];
+    function resizeMicro() { if (microCanvas) sizeHiDpi(microCanvas); }
+    window.addEventListener('resize', resizeMicro);
+    resizeMicro();
+
+    function spawnMicroBurst(clientX, clientY, isPr = false) {
+      const count = isPr ? 26 : 14;
+      const cols = isPr ? ['#B22222', '#E5BC63', '#FFF2A6', '#2D6A4F'] : ['#B22222', '#851818', '#C9972E'];
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        const spd = (isPr ? 2.4 : 1.5) + Math.random() * (isPr ? 3.5 : 2.2);
+        microParticles.push({
+          x: clientX, y: clientY, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.8,
+          life: 24 + Math.random() * 14, maxLife: 38,
+          r: isPr ? 2.5 + Math.random() * 2 : 1.8 + Math.random() * 1.5,
+          c: cols[i % cols.length], grav: 0.09
+        });
+      }
+    }
+
+    let theaterRaf = null, theaterCb = null;
+    window.playCompanionTheater = function(compId, mode = 'victory', onDone = null) {
+      const overlay = document.getElementById('theaterOverlay');
+      const canvas = document.getElementById('theaterCanvas');
+      const comp = COMPANIONS[compId] || COMPANIONS.dragon;
+      const evo = getCompanionEvo(compId);
+      const st = Math.max(4, sanctuaryPreviewStage || evo.stage);
+      const formId = state.activeForms[compId] || 'base';
+      const pal = (PIGMENTS[compId] || PIGMENTS.dragon)[formId] || PIGMENTS.dragon.base;
+
+      document.getElementById('theaterSub').textContent = mode === 'achievement' ? '★ ARCHIVAL ACHIEVEMENT SEALED ★' : 'LEDGER SEALED · VICTORY';
+      const titles = {
+        dragon: 'Nine Dragons Ink-Fire Roar',
+        qilin: 'Gongbi Auspicious Cloud Stride',
+        kunpeng: 'Abyss to Rainbow Firmament',
+        unicorn: 'Mucha Astral Tapestry'
+      };
+      document.getElementById('theaterMain').textContent = `${comp.name} — ${titles[compId]}`;
+
+      overlay.classList.remove('hidden');
+      theaterCb = onDone;
+      playSound('victory');
+
+      const particles = [], clouds = [], rings = [];
+      const RAINBOW = ['#E84A5F', '#FF847C', '#FECEAB', '#99B898', '#48DBFB', '#A29BFE'];
+      let elapsed = 0, DURATION = 4.4, hitstop = 0, shake = 0, flash = 0, impacted = false;
+      let lastTs = performance.now();
+
+      function step(now) {
+        const dt = Math.min(0.05, (now - lastTs) / 1000);
+        lastTs = now;
+        if (hitstop > 0) { hitstop -= dt; theaterRaf = requestAnimationFrame(step); return; }
+
+        elapsed += dt;
+        const p = Math.min(1, elapsed / DURATION);
+        const f = Math.floor(elapsed * 60);
+        shake *= Math.pow(0.06, dt);
+
+        const { ctx, w, h } = sizeHiDpi(canvas);
+        ctx.save();
+        if (shake > 0.3) ctx.translate((Math.random() - 0.5) * shake * 2, (Math.random() - 0.5) * shake * 2);
+
+        const bg = ctx.createLinearGradient(0, 0, 0, h);
+        bg.addColorStop(0, pal.sky1); bg.addColorStop(1, pal.sky2);
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+        if (compId === 'dragon') {
+          const dx = p < 0.28 ? -40 + (p / 0.28) * (w * 0.42 + 40) : w * 0.42;
+          const dy = p < 0.28 ? h * 0.25 + (p / 0.28) * (h * 0.25) : h * 0.5 + Math.sin(elapsed * 5) * 6;
+          if (p >= 0.30 && !impacted) {
+            impacted = true; hitstop = 0.08; flash = 3; shake = 10; playSound('impact');
+            rings.push({ x: dx + 45, y: dy, r: 8, maxR: 130, c: '#F5B041', life: 0.5, maxLife: 0.5 });
+          }
+          if (p >= 0.30 && p <= 0.80) {
+            shake = Math.max(shake, 3);
+            const bw = Math.min(w, (p - 0.30) * w * 2.4);
+            const fg = ctx.createLinearGradient(dx + 30, dy, dx + 30 + bw, dy);
+            fg.addColorStop(0, '#FFF2A6'); fg.addColorStop(0.35, '#FF6B24'); fg.addColorStop(1, 'rgba(178,34,34,0)');
+            ctx.fillStyle = fg;
+            ctx.beginPath(); ctx.moveTo(dx + 32, dy - 8); ctx.lineTo(dx + 32 + bw, dy - 38); ctx.lineTo(dx + 32 + bw, dy + 38); ctx.lineTo(dx + 32, dy + 8); ctx.closePath(); ctx.fill();
+            if (f % 2 === 0) {
+              clouds.push({ x: dx + 60 + Math.random() * bw * 0.6, y: dy + (Math.random() - 0.5) * 32, vx: 1.5, vy: -1.1, r: 14 + Math.random() * 12, c: 'rgba(24,18,16,0.5)', life: 0.9, maxLife: 0.9 });
+              particles.push({ x: dx + 40 + Math.random() * bw, y: dy + (Math.random() - 0.5) * 30, vx: 2.5 + Math.random() * 2, vy: (Math.random() - 0.5) * 3, r: 3, c: '#FFE382', life: 0.7, maxLife: 0.7 });
+            }
+          }
+          ctx.save(); ctx.translate(dx, dy); drawPainterlyCompanion(ctx, 'dragon', st, pal, 1.45, f); ctx.restore();
+        } else if (compId === 'qilin') {
+          const qx = -40 + p * (w + 80);
+          const hop = Math.abs(Math.sin(p * Math.PI * 3.5));
+          const qy = h * 0.58 - hop * 85;
+          if (hop < 0.14 && f % 4 === 0) {
+            shake = 4;
+            rings.push({ x: qx, y: qy + 38, r: 6, maxR: 58, c: '#6CE0B2', life: 0.5, maxLife: 0.5 });
+            for (let i = 0; i < 6; i++) particles.push({ x: qx, y: qy + 30, vx: (Math.random() - 0.5) * 4, vy: -2 - Math.random() * 2, r: 3.5, c: i % 2 === 0 ? '#F4A6B8' : '#E5BC63', life: 1.0, maxLife: 1.0 });
+          }
+          drawInkCloud(ctx, w * 0.25, h * 0.66, 26, 'rgba(232,220,184,0.28)', '#C99B3B');
+          drawInkCloud(ctx, w * 0.72, h * 0.62, 30, 'rgba(232,220,184,0.28)', '#C99B3B');
+          ctx.save(); ctx.translate(qx, qy); drawPainterlyCompanion(ctx, 'qilin', st, pal, 1.45, f); ctx.restore();
+        } else if (compId === 'kunpeng') {
+          ctx.fillStyle = '#0D1B2A'; ctx.fillRect(0, h * 0.78, w, h * 0.22);
+          if (p < 0.30) {
+            const ky = h * 0.85 - (p / 0.30) * (h * 0.38);
+            ctx.save(); ctx.translate(w * 0.32, ky); drawPainterlyCompanion(ctx, 'kunpeng', 2, pal, 1.4, f); ctx.restore();
+          } else {
+            if (!impacted) {
+              impacted = true; hitstop = 0.08; flash = 3; shake = 9; playSound('impact');
+              rings.push({ x: w * 0.32, y: h * 0.48, r: 10, maxR: 150, c: '#E5BC63', life: 0.6, maxLife: 0.6 });
+            }
+            const p2 = (p - 0.30) / 0.70;
+            const px = w * 0.22 + p2 * (w * 0.92);
+            const py = h * 0.48 + Math.sin(p2 * Math.PI * 2.5) * 42;
+            if (f % 2 === 0) {
+              RAINBOW.forEach((rc, idx) => {
+                clouds.push({
+                  x: px - 42, y: py - 24 + idx * 10 + (Math.random() - 0.5) * 5,
+                  vx: -1.4 - Math.random() * 0.6, vy: (Math.random() - 0.5) * 0.4,
+                  r: 14 + Math.random() * 9, c: rc, life: 1.15, maxLife: 1.15
+                });
+              });
+            }
+            ctx.save(); ctx.translate(px, py); drawPainterlyCompanion(ctx, 'kunpeng', 5, pal, 1.45, f); ctx.restore();
+          }
+        } else {
+          const cx = w * 0.5, cy = h * 0.48;
+          ctx.save(); ctx.strokeStyle = 'rgba(229,188,99,0.55)'; ctx.lineWidth = 1.8;
+          const rr = 40 + p * 110;
+          ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([8, 6]);
+          ctx.beginPath(); ctx.arc(cx, cy, rr * 0.78, -elapsed, -elapsed + Math.PI * 2); ctx.stroke();
+          ctx.restore();
+          const ux = p < 0.35 ? -30 + (p / 0.35) * (w * 0.46 + 30) : w * 0.46;
+          if (p >= 0.36 && !impacted) {
+            impacted = true; hitstop = 0.08; flash = 3; shake = 8; playSound('impact');
+            rings.push({ x: ux + 55, y: cy - 45, r: 8, maxR: 150, c: '#FFE382', life: 0.6, maxLife: 0.6 });
+          }
+          if (p >= 0.36 && f % 2 === 0) {
+            particles.push({ x: ux + 45 + Math.random() * 140, y: cy - 50 + (Math.random() - 0.5) * 70, vx: 1.8, vy: (Math.random() - 0.5) * 2, r: 5, c: '#FFE382', star: true, life: 0.8, maxLife: 0.8 });
+          }
+          ctx.save(); ctx.translate(ux, cy + 20); drawPainterlyCompanion(ctx, 'unicorn', st, pal, 1.45, f); ctx.restore();
+        }
+
+        for (let i = clouds.length - 1; i >= 0; i--) {
+          const c = clouds[i]; c.x += c.vx; c.y += c.vy; c.r += 0.14; c.life -= dt;
+          ctx.globalAlpha = Math.max(0, (c.life / c.maxLife) * 0.78);
+          drawInkCloud(ctx, c.x, c.y, c.r, c.c);
+          if (c.life <= 0) clouds.splice(i, 1);
+        }
+        ctx.globalAlpha = 1;
+
+        for (let i = rings.length - 1; i >= 0; i--) {
+          const rg = rings[i]; rg.life -= dt;
+          const a = 1 - Math.max(0, rg.life / rg.maxLife);
+          const cr = rg.r + (rg.maxR - rg.r) * (1 - Math.pow(1 - a, 3));
+          ctx.strokeStyle = rg.c; ctx.lineWidth = 2.5; ctx.globalAlpha = Math.max(0, 1 - a);
+          ctx.beginPath(); ctx.arc(rg.x, rg.y, cr, 0, Math.PI * 2); ctx.stroke();
+          if (rg.life <= 0) rings.splice(i, 1);
+        }
+        ctx.globalAlpha = 1;
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const pt = particles[i]; pt.x += pt.vx; pt.y += pt.vy; pt.life -= dt;
+          ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+          if (pt.star) drawStar(ctx, pt.x, pt.y, pt.r, pt.c);
+          else { ctx.fillStyle = pt.c; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill(); }
+          if (pt.life <= 0) particles.splice(i, 1);
+        }
+        ctx.globalAlpha = 1;
+
+        if (flash > 0) {
+          ctx.fillStyle = flash === 3 ? 'rgba(255,248,225,0.82)' : 'rgba(229,188,99,0.4)';
+          ctx.fillRect(0, 0, w, h); flash--;
+        }
+        ctx.restore();
+
+        if (elapsed < DURATION) theaterRaf = requestAnimationFrame(step);
+        else endTheater();
+      }
+      if (theaterRaf) cancelAnimationFrame(theaterRaf);
+      theaterRaf = requestAnimationFrame(step);
+    };
+
+    window.endTheater = function() {
+      if (theaterRaf) cancelAnimationFrame(theaterRaf);
+      document.getElementById('theaterOverlay').classList.add('hidden');
+      const cb = theaterCb; theaterCb = null;
+      if (typeof cb === 'function') cb();
+    };
+
+    /* =========================================================================
+       6. DEFAULT 7 SPLIT PRESETS & 60-EXERCISE OFFLINE DATABASE
+       ========================================================================= */
+    function mkEx(name, muscle, sets, minReps, maxReps, restSec = 120, equipment = 'gym', note = '') {
+      return { id: uid('ex'), name, muscle, sets, minReps, maxReps, restSec, equipment, note, instructions: [] };
+    }
+    function mkDay(name, shortLabel, type, exercises = []) {
+      return { id: uid('day'), name, shortLabel, type, exercises };
+    }
+
+    function buildPresets() {
+      return [
+        {
+          id: 'ul_rot', name: 'Rotating Upper / Lower / Rest', desc: '6-day cycle (Upper A, Lower A w/ Hack Squat, Rest, Upper B, Lower B, Rest)',
+          days: [
+            mkDay('Upper A', 'Upper A', 'training', [
+              mkEx('Incline Dumbbell Press', 'Chest, Front Delts', 2, 6, 10, 150, 'dumbbell', 'Deep stretch · 1–2 RIR'),
+              mkEx('Chest-Supported Row', 'Mid-Back, Rear Delts', 2, 8, 12, 150, 'machine', 'Keep chest planted'),
+              mkEx('Lat Pulldown', 'Lats', 2, 8, 12, 90, 'cable', 'Full stretch at top'),
+              mkEx('Cable Lateral Raise', 'Side Delts', 3, 10, 15, 90, 'cable', 'Lead with elbows'),
+              mkEx('Overhead Cable Triceps Extension', 'Triceps', 2, 10, 14, 90, 'cable', 'Elbows fixed forward')
+            ]),
+            mkDay('Lower A', 'Lower A', 'training', [
+              mkEx('Angled Hack Squat', 'Quads, Glutes', 3, 6, 10, 150, 'machine', 'Lower back glued to pad · full depth'),
+              mkEx('Seated Leg Curl', 'Hamstrings', 3, 8, 12, 90, 'machine', 'Lock thigh pad tight'),
+              mkEx('Leg Extension', 'Quads', 3, 10, 14, 90, 'machine', 'Pause 1s at top'),
+              mkEx('Standing Calf Raise', 'Calves', 3, 8, 12, 90, 'machine', 'Straight knees · 1s bottom stretch')
+            ]),
+            mkDay('Rest Day', 'Rest', 'rest', []),
+            mkDay('Upper B', 'Upper B', 'training', [
+              mkEx('Weighted Pull-Up', 'Lats, Upper Back', 2, 6, 10, 150, 'body only', 'Full hang at bottom'),
+              mkEx('Flat Machine Chest Press', 'Chest, Triceps', 2, 6, 10, 150, 'machine', 'Retract shoulder blades'),
+              mkEx('Seated Cable Row', 'Mid-Back, Lats', 2, 8, 12, 90, 'cable', 'Elbows tucked ~45°'),
+              mkEx('Rear Delt Fly', 'Rear Delts', 2, 12, 15, 90, 'machine', 'Sweep wide without shrugging'),
+              mkEx('Incline Dumbbell Curl', 'Biceps', 2, 8, 12, 90, 'dumbbell', 'Upper arms pinned back')
+            ]),
+            mkDay('Lower B', 'Lower B', 'training', [
+              mkEx('Romanian Deadlift (RDL)', 'Hamstrings, Glutes', 3, 6, 10, 150, 'barbell', 'Push hips back to deep stretch'),
+              mkEx('Bulgarian Split Squat', 'Quads, Glutes', 3, 8, 10, 120, 'dumbbell', 'Drop straight down'),
+              mkEx('Lying Leg Curl', 'Hamstrings', 2, 10, 12, 90, 'machine', 'Hips flat on bench'),
+              mkEx('Hip Abduction Machine', 'Glutes', 2, 12, 15, 90, 'machine', 'Controlled tempo')
+            ]),
+            mkDay('Rest Day', 'Rest', 'rest', [])
+          ]
+        },
+        {
+          id: 'ppl_4', name: 'Push / Pull / Legs + Rest', desc: '4-day rotating cycle (Push, Pull, Legs, Rest)',
+          days: [
+            mkDay('Push', 'Push', 'training', [mkEx('Barbell Bench Press','Chest',3,6,10,150,'barbell'), mkEx('Incline Dumbbell Press','Chest',3,8,12,120,'dumbbell'), mkEx('Overhead Barbell Press','Shoulders',3,6,10,150,'barbell'), mkEx('Cable Lateral Raise','Side Delts',3,12,15,90,'cable'), mkEx('Triceps Rope Pushdown','Triceps',3,10,14,90,'cable')]),
+            mkDay('Pull', 'Pull', 'training', [mkEx('Weighted Pull-Up','Lats',3,6,10,150,'body only'), mkEx('Seated Cable Row','Back',3,8,12,120,'cable'), mkEx('Rear Delt Fly','Rear Delts',3,12,15,90,'machine'), mkEx('Barbell Bicep Curl','Biceps',3,8,12,90,'barbell')]),
+            mkDay('Legs', 'Legs', 'training', [mkEx('Angled Hack Squat','Quads',3,6,10,150,'machine'), mkEx('Romanian Deadlift (RDL)','Hamstrings',3,6,10,150,'barbell'), mkEx('Leg Extension','Quads',3,10,14,90,'machine'), mkEx('Seated Leg Curl','Hamstrings',3,8,12,90,'machine'), mkEx('Standing Calf Raise','Calves',3,10,15,90,'machine')]),
+            mkDay('Rest Day', 'Rest', 'rest', [])
+          ]
+        },
+        {
+          id: 'ppl_6', name: '6-Day Push / Pull / Legs', desc: '7-day cycle with A & B variety + 1 Rest Day',
+          days: [
+            mkDay('Push A','Push A','training',[mkEx('Barbell Bench Press','Chest',3,6,8,150,'barbell'),mkEx('Overhead Barbell Press','Shoulders',3,6,10,150,'barbell'),mkEx('Cable Lateral Raise','Delts',3,12,15,90,'cable'),mkEx('Overhead Cable Triceps Extension','Triceps',3,10,14,90,'cable')]),
+            mkDay('Pull A','Pull A','training',[mkEx('Weighted Pull-Up','Lats',3,6,10,150,'body only'),mkEx('Chest-Supported Row','Back',3,8,12,120,'machine'),mkEx('Rear Delt Fly','Rear Delts',3,12,15,90,'machine'),mkEx('Incline Dumbbell Curl','Biceps',3,8,12,90,'dumbbell')]),
+            mkDay('Legs A','Legs A','training',[mkEx('Angled Hack Squat','Quads',3,6,10,150,'machine'),mkEx('Seated Leg Curl','Hamstrings',3,8,12,90,'machine'),mkEx('Leg Extension','Quads',3,10,14,90,'machine'),mkEx('Standing Calf Raise','Calves',3,8,12,90,'machine')]),
+            mkDay('Push B','Push B','training',[mkEx('Incline Dumbbell Press','Chest',3,8,12,150,'dumbbell'),mkEx('Pec Deck Machine Fly','Chest',3,10,15,90,'machine'),mkEx('Dumbbell Lateral Raise','Delts',4,12,15,90,'dumbbell'),mkEx('Triceps Rope Pushdown','Triceps',3,10,14,90,'cable')]),
+            mkDay('Pull B','Pull B','training',[mkEx('Barbell Bent-Over Row','Back',3,6,10,150,'barbell'),mkEx('Lat Pulldown','Lats',3,8,12,120,'cable'),mkEx('Face Pull','Rear Delts',3,12,15,90,'cable'),mkEx('Hammer Curl','Biceps',3,10,14,90,'dumbbell')]),
+            mkDay('Legs B','Legs B','training',[mkEx('Romanian Deadlift (RDL)','Hamstrings',3,6,10,150,'barbell'),mkEx('Bulgarian Split Squat','Quads',3,8,10,120,'dumbbell'),mkEx('Lying Leg Curl','Hamstrings',3,10,12,90,'machine')]),
+            mkDay('Rest Day','Rest','rest',[])
+          ]
+        },
+        {
+          id: 'fb_3x', name: 'Full Body 3x / Week', desc: '6-day alternating Full Body & Rest',
+          days: [
+            mkDay('Full Body A','FB A','training',[mkEx('Angled Hack Squat','Quads',3,6,10,150,'machine'),mkEx('Barbell Bench Press','Chest',3,6,10,150,'barbell'),mkEx('Chest-Supported Row','Back',3,8,12,120,'machine'),mkEx('Seated Leg Curl','Hamstrings',2,10,12,90,'machine'),mkEx('Cable Lateral Raise','Delts',3,12,15,90,'cable')]),
+            mkDay('Rest Day','Rest','rest',[]),
+            mkDay('Full Body B','FB B','training',[mkEx('Romanian Deadlift (RDL)','Hamstrings',3,6,10,150,'barbell'),mkEx('Incline Dumbbell Press','Chest',3,8,12,120,'dumbbell'),mkEx('Lat Pulldown','Lats',3,8,12,120,'cable'),mkEx('Leg Extension','Quads',2,10,14,90,'machine'),mkEx('Incline Dumbbell Curl','Biceps',2,10,14,90,'dumbbell')]),
+            mkDay('Rest Day','Rest','rest',[]),
+            mkDay('Full Body C','FB C','training',[mkEx('Bulgarian Split Squat','Quads',3,8,10,120,'dumbbell'),mkEx('Overhead Barbell Press','Shoulders',3,6,10,150,'barbell'),mkEx('Weighted Pull-Up','Lats',3,6,10,150,'body only'),mkEx('Overhead Cable Triceps Extension','Triceps',2,10,14,90,'cable')]),
+            mkDay('Rest Day','Rest','rest',[])
+          ]
+        },
+        {
+          id: 'ul_4', name: '4-Day Classic Upper / Lower', desc: '7-day weekly split (U, L, R, U, L, R, R)',
+          days: [
+            mkDay('Upper A','Upper A','training',[mkEx('Barbell Bench Press','Chest',3,6,10,150,'barbell'),mkEx('Chest-Supported Row','Back',3,8,12,120,'machine'),mkEx('Lat Pulldown','Lats',3,8,12,90,'cable'),mkEx('Cable Lateral Raise','Delts',3,10,15,90,'cable'),mkEx('Overhead Cable Triceps Extension','Triceps',3,10,14,90,'cable')]),
+            mkDay('Lower A','Lower A','training',[mkEx('Angled Hack Squat','Quads',3,6,10,150,'machine'),mkEx('Seated Leg Curl','Hamstrings',3,8,12,90,'machine'),mkEx('Leg Extension','Quads',3,10,14,90,'machine'),mkEx('Standing Calf Raise','Calves',3,8,12,90,'machine')]),
+            mkDay('Rest Day','Rest','rest',[]),
+            mkDay('Upper B','Upper B','training',[mkEx('Weighted Pull-Up','Lats',3,6,10,150,'body only'),mkEx('Incline Dumbbell Press','Chest',3,8,12,150,'dumbbell'),mkEx('Seated Cable Row','Back',3,8,12,90,'cable'),mkEx('Rear Delt Fly','Rear Delts',3,12,15,90,'machine'),mkEx('Incline Dumbbell Curl','Biceps',3,8,12,90,'dumbbell')]),
+            mkDay('Lower B','Lower B','training',[mkEx('Romanian Deadlift (RDL)','Hamstrings',3,6,10,150,'barbell'),mkEx('Leg Press','Quads',3,8,12,150,'machine'),mkEx('Lying Leg Curl','Hamstrings',3,10,12,90,'machine')]),
+            mkDay('Rest Day','Rest','rest',[]),
+            mkDay('Rest Day','Rest','rest',[])
+          ]
+        },
+        {
+          id: 'arnold', name: 'Arnold Split', desc: 'Chest-Back / Shoulders-Arms / Legs / Rest',
+          days: [
+            mkDay('Chest & Back','Chest/Back','training',[mkEx('Barbell Bench Press','Chest',3,6,10,150,'barbell'),mkEx('Weighted Pull-Up','Lats',3,6,10,150,'body only'),mkEx('Incline Dumbbell Press','Chest',3,8,12,120,'dumbbell'),mkEx('Seated Cable Row','Back',3,8,12,120,'cable')]),
+            mkDay('Shoulders & Arms','Delts/Arms','training',[mkEx('Overhead Barbell Press','Shoulders',3,6,10,150,'barbell'),mkEx('Cable Lateral Raise','Delts',4,12,15,90,'cable'),mkEx('Barbell Bicep Curl','Biceps',3,8,12,90,'barbell'),mkEx('Overhead Cable Triceps Extension','Triceps',3,10,14,90,'cable')]),
+            mkDay('Legs','Legs','training',[mkEx('Angled Hack Squat','Quads',3,6,10,150,'machine'),mkEx('Romanian Deadlift (RDL)','Hamstrings',3,6,10,150,'barbell'),mkEx('Leg Extension','Quads',3,10,14,90,'machine'),mkEx('Seated Leg Curl','Hamstrings',3,10,12,90,'machine')]),
+            mkDay('Rest Day','Rest','rest',[])
+          ]
+        },
+        {
+          id: 'blank', name: 'Blank Custom Program', desc: 'Start clean with 1 Training Day + 1 Rest Day',
+          days: [mkDay('Day 1','Day 1','training',[mkEx('Barbell Bench Press','Chest',3,8,12,120,'barbell')]), mkDay('Rest Day','Rest','rest',[])]
+        }
+      ];
+    }
+
+    const OFFLINE_EXERCISES = [
+      { name: 'Barbell Bench Press', primaryMuscles: ['chest'], equipment: 'barbell', instructions: ['Retract shoulder blades, lower bar smoothly to mid-chest, press to lockout.'] },
+      { name: 'Incline Dumbbell Press', primaryMuscles: ['chest'], equipment: 'dumbbell', instructions: ['Set bench to 30°, lower dumbbells to upper chest with 45° elbows, press smoothly.'] },
+      { name: 'Incline Barbell Bench Press', primaryMuscles: ['chest'], equipment: 'barbell', instructions: ['Lower barbell to upper chest just below collarbone and press smoothly.'] },
+      { name: 'Flat Machine Chest Press', primaryMuscles: ['chest'], equipment: 'machine', instructions: ['Align handles with mid-chest, keep shoulders back, press smoothly.'] },
+      { name: 'Pec Deck Machine Fly', primaryMuscles: ['chest'], equipment: 'machine', instructions: ['Keep slight elbow bend and sweep arms together in a wide arc.'] },
+      { name: 'Cable Chest Fly', primaryMuscles: ['chest'], equipment: 'cable', instructions: ['Bring handles together in front of chest in a hugging arc.'] },
+      { name: 'Weighted Chest Dips', primaryMuscles: ['chest'], equipment: 'body only', instructions: ['Lean torso forward ~25°, lower until shoulders dip slightly below elbows.'] },
+      { name: 'Weighted Pull-Up', primaryMuscles: ['lats'], equipment: 'body only', instructions: ['Start from full hang; drive elbows down toward ribs to pull chest to bar.'] },
+      { name: 'Lat Pulldown', primaryMuscles: ['lats'], equipment: 'cable', instructions: ['Lock thighs under pad, pull bar to upper chest with tall torso.'] },
+      { name: 'Chest-Supported Row', primaryMuscles: ['middle back'], equipment: 'machine', instructions: ['Press chest firmly into pad, pull handles back and squeeze shoulder blades.'] },
+      { name: 'Seated Cable Row', primaryMuscles: ['middle back'], equipment: 'cable', instructions: ['Sit tall, pull handle to lower ribs keeping elbows tucked ~45°.'] },
+      { name: 'Barbell Bent-Over Row', primaryMuscles: ['middle back'], equipment: 'barbell', instructions: ['Hinge torso ~45° with flat back, row barbell to lower stomach.'] },
+      { name: 'Single-Arm Dumbbell Row', primaryMuscles: ['lats'], equipment: 'dumbbell', instructions: ['Brace hand on bench, sweep dumbbell back toward hip.'] },
+      { name: 'T-Bar Row', primaryMuscles: ['middle back'], equipment: 'machine', instructions: ['Brace firmly and pull handles toward mid-torso.'] },
+      { name: 'Straight-Arm Cable Pulldown', primaryMuscles: ['lats'], equipment: 'cable', instructions: ['Keep arms nearly straight and sweep bar down to thighs.'] },
+      { name: 'Angled Hack Squat', primaryMuscles: ['quadriceps'], equipment: 'machine', instructions: ['Keep lower back glued to pad, lower to deep knee flexion without heels lifting, drive up.'] },
+      { name: 'Pendulum Squat', primaryMuscles: ['quadriceps'], equipment: 'machine', instructions: ['Brace back against pad, descend to full depth and drive smoothly up.'] },
+      { name: 'Barbell Back Squat', primaryMuscles: ['quadriceps'], equipment: 'barbell', instructions: ['Rest bar on upper traps, brace core, squat to parallel or deeper, drive through mid-foot.'] },
+      { name: 'Leg Press', primaryMuscles: ['quadriceps'], equipment: 'machine', instructions: ['Lower sled to deep knee bend without lower back curling off pad.'] },
+      { name: 'Bulgarian Split Squat', primaryMuscles: ['quadriceps'], equipment: 'dumbbell', instructions: ['Rear foot on bench, drop straight down keeping front knee over toes.'] },
+      { name: 'Leg Extension', primaryMuscles: ['quadriceps'], equipment: 'machine', instructions: ['Align knee with pivot, extend fully, pause 1s at top, lower slowly.'] },
+      { name: 'Goblet Squat', primaryMuscles: ['quadriceps'], equipment: 'dumbbell', instructions: ['Hold dumbbell at chest, squat deep with upright torso.'] },
+      { name: 'Romanian Deadlift (RDL)', primaryMuscles: ['hamstrings'], equipment: 'barbell', instructions: ['Soft knees, push hips straight back keeping bar close to legs until deep hamstring stretch.'] },
+      { name: 'Conventional Barbell Deadlift', primaryMuscles: ['hamstrings'], equipment: 'barbell', instructions: ['Mid-foot under bar, brace core, push floor away and lock hips out at top.'] },
+      { name: 'Seated Leg Curl', primaryMuscles: ['hamstrings'], equipment: 'machine', instructions: ['Lock thigh pad tightly, curl heels under seat, control full stretch.'] },
+      { name: 'Lying Leg Curl', primaryMuscles: ['hamstrings'], equipment: 'machine', instructions: ['Keep hips pressed flat into bench, curl pad toward glutes.'] },
+      { name: '45° Back Extension', primaryMuscles: ['hamstrings'], equipment: 'body only', instructions: ['Hinge at hips and squeeze glutes and hamstrings to rise.'] },
+      { name: 'Barbell Hip Thrust', primaryMuscles: ['glutes'], equipment: 'barbell', instructions: ['Upper back on bench, drive through heels until torso is parallel to floor.'] },
+      { name: 'Hip Abduction Machine', primaryMuscles: ['glutes'], equipment: 'machine', instructions: ['Push knees outward smoothly, pause at outer peak, control return.'] },
+      { name: 'Hip Adduction Machine', primaryMuscles: ['glutes'], equipment: 'machine', instructions: ['Squeeze pads together smoothly from a comfortable inner-thigh stretch.'] },
+      { name: 'Overhead Barbell Press', primaryMuscles: ['shoulders'], equipment: 'barbell', instructions: ['Brace core and glutes, press bar straight overhead to full lockout.'] },
+      { name: 'Seated Dumbbell Shoulder Press', primaryMuscles: ['shoulders'], equipment: 'dumbbell', instructions: ['80° upright bench, press dumbbells overhead with elbows slightly forward.'] },
+      { name: 'Cable Lateral Raise', primaryMuscles: ['shoulders'], equipment: 'cable', instructions: ['Pulley at wrist height, sweep arm out to shoulder level, control eccentric.'] },
+      { name: 'Dumbbell Lateral Raise', primaryMuscles: ['shoulders'], equipment: 'dumbbell', instructions: ['Slight forward lean, raise dumbbells out to sides leading with elbows.'] },
+      { name: 'Rear Delt Fly', primaryMuscles: ['shoulders'], equipment: 'machine', instructions: ['Face pec deck pad, sweep handles wide with slight elbow bend.'] },
+      { name: 'Face Pull', primaryMuscles: ['shoulders'], equipment: 'cable', instructions: ['Pull rope toward forehead while externally rotating hands apart.'] },
+      { name: 'Incline Dumbbell Curl', primaryMuscles: ['biceps'], equipment: 'dumbbell', instructions: ['45–60° bench, let arms hang behind torso, curl without swinging elbows.'] },
+      { name: 'Barbell Bicep Curl', primaryMuscles: ['biceps'], equipment: 'barbell', instructions: ['Keep elbows pinned to sides, curl smoothly without leaning back.'] },
+      { name: 'Hammer Curl', primaryMuscles: ['biceps'], equipment: 'dumbbell', instructions: ['Neutral thumbs-up grip to target brachialis and forearms.'] },
+      { name: 'Preacher Curl', primaryMuscles: ['biceps'], equipment: 'machine', instructions: ['Upper arms flat on pad, curl smoothly and control the bottom stretch.'] },
+      { name: 'Overhead Cable Triceps Extension', primaryMuscles: ['triceps'], equipment: 'cable', instructions: ['Face away from cable, elbows forward, extend fully from deep stretch.'] },
+      { name: 'Triceps Rope Pushdown', primaryMuscles: ['triceps'], equipment: 'cable', instructions: ['Keep elbows pinned to ribs, push down and split handles at bottom.'] },
+      { name: 'EZ-Bar Skullcrusher', primaryMuscles: ['triceps'], equipment: 'barbell', instructions: ['Lower bar behind forehead with fixed elbows, extend smoothly.'] },
+      { name: 'Standing Calf Raise', primaryMuscles: ['calves'], equipment: 'machine', instructions: ['Straight knees, pause 1–2s at bottom stretch, drive high onto toes.'] },
+      { name: 'Seated Calf Raise', primaryMuscles: ['calves'], equipment: 'machine', instructions: ['Bent knees target soleus; full range of motion and pause at bottom.'] },
+      { name: 'Cable Crunch', primaryMuscles: ['abdominals'], equipment: 'cable', instructions: ['Kneel holding rope beside head, flex spine downward toward thighs.'] },
+      { name: 'Hanging Leg Raise', primaryMuscles: ['abdominals'], equipment: 'body only', instructions: ['Hang from bar, curl pelvis upward toward ribcage without swinging.'] }
+    ];
+
+    let exerciseCatalog = [...OFFLINE_EXERCISES];
+    async function loadExerciseDb() {
+      try {
+        const c = localStorage.getItem(EXDB_CACHE_KEY);
+        if (c) {
+          const p = JSON.parse(c);
+          if (Array.isArray(p) && p.length > 100) { exerciseCatalog = p; return; }
+        }
+        const res = await fetch('https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json');
+        if (!res.ok) return;
+        const d = await res.json();
+        if (Array.isArray(d) && d.length > 100) {
+          exerciseCatalog = d.map(x => ({
+            name: x.name,
+            primaryMuscles: x.primaryMuscles || [],
+            equipment: x.equipment || 'other',
+            instructions: Array.isArray(x.instructions) ? x.instructions.slice(0, 4) : []
+          }));
+          try { localStorage.setItem(EXDB_CACHE_KEY, JSON.stringify(exerciseCatalog)); } catch (e) {}
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       7. DEFENSIVE STATE HYDRATION, PROGRESSION COACH & EVOLUTION ENGINE
+       ========================================================================= */
+    function createInitialState() {
+      const def = buildPresets()[0];
+      const prog = { id: uid('prog'), name: def.name, rotationStep: 0, activeDayIndex: 0, days: def.days };
+      return {
+        theme: 'scroll',
+        unit: 'kg',
+        soundOn: true,
+        milestoneMode: 'strict',
+        activeTab: 'workout',
+        activeProgramId: prog.id,
+        programs: [prog],
+        activeSets: {},
+        history: [],
+        dayLog: {},
+        companionId: 'dragon',
+        activeForms: { dragon: 'base', qilin: 'base', kunpeng: 'base', unicorn: 'base' },
+        xp: 0,
+        bestStreak: 0,
+        unlockedAch: []
+      };
+    }
+
+    let state = createInitialState();
+    let sessionCombo = 0;
+    let lastQuoteOverride = null;
+    let sanctuaryPreviewStage = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && typeof p === 'object' && Array.isArray(p.programs) && p.programs.length && Array.isArray(p.programs[0]?.days) && p.programs[0].days.length) {
+            state = { ...createInitialState(), ...p };
+            state.activeForms = { dragon: 'base', qilin: 'base', kunpeng: 'base', unicorn: 'base', ...(p.activeForms || {}) };
+            if (!COMPANIONS[state.companionId]) state.companionId = 'dragon';
+            if (!['workout', 'routines', 'history', 'sanctuary'].includes(state.activeTab)) state.activeTab = 'workout';
+            if (!Array.isArray(state.history)) state.history = [];
+            if (!Array.isArray(state.unlockedAch)) state.unlockedAch = [];
+            if (!state.dayLog || typeof state.dayLog !== 'object') state.dayLog = {};
+            if (!state.activeSets || typeof state.activeSets !== 'object') state.activeSets = {};
+          }
+        }
+      } catch (e) {
+        state = createInitialState();
+      }
+      applyTheme();
+    }
+
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme || 'scroll');
+      const meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', state.theme === 'lacquer' ? '#11100E' : '#F2E9D8');
+    }
+
+    function getActiveProgram() {
+      let p = state.programs.find(x => x.id === state.activeProgramId) || state.programs[0];
+      if (!p || !Array.isArray(p.days) || !p.days.length) {
+        state = createInitialState();
+        p = state.programs[0];
+      }
+      state.activeProgramId = p.id;
+      if (p.rotationStep >= p.days.length || p.rotationStep < 0) p.rotationStep = 0;
+      if (p.activeDayIndex >= p.days.length || p.activeDayIndex < 0) p.activeDayIndex = 0;
+      return p;
+    }
+
+    function getActiveDay() { const p = getActiveProgram(); return p.days[p.activeDayIndex] || p.days[0]; }
+
+    function ensureSets(dayId, ex) {
+      if (!state.activeSets[dayId]) state.activeSets[dayId] = {};
+      if (!Array.isArray(state.activeSets[dayId][ex.id])) {
+        state.activeSets[dayId][ex.id] = Array.from({ length: ex.sets || 3 }, () => ({ type: 'N', weight: '', reps: '', done: false, isPr: false }));
+      }
+      const arr = state.activeSets[dayId][ex.id];
+      while (arr.length < (ex.sets || 1)) arr.push({ type: 'N', weight: '', reps: '', done: false, isPr: false });
+      return arr;
+    }
+
+    function getCurrentStreak() {
+      let streak = 0;
+      const d = new Date();
+      if (state.dayLog[todayKey(d)]) { streak++; d.setDate(d.getDate() - 1); }
+      else d.setDate(d.getDate() - 1);
+      while (state.dayLog[todayKey(d)]) { streak++; d.setDate(d.getDate() - 1); }
+      if (streak > (state.bestStreak || 0)) state.bestStreak = streak;
+      return streak;
+    }
+
+    function getExHistory(exName) {
+      const k = normName(exName), out = [];
+      state.history.forEach(h => {
+        (h.exercises || []).forEach(e => {
+          if (normName(e.name) === k && e.sets && e.sets.length) out.push({ timestamp: h.timestamp, unit: h.unit || 'kg', sets: e.sets });
+        });
+      });
+      return out.sort((a, b) => b.timestamp - a.timestamp);
+    }
+
+    function getAllTimeBest(exName) {
+      const hist = getExHistory(exName);
+      let bestKg = 0, best1RM = 0;
+      hist.forEach(h => h.sets.forEach(s => {
+        if (s.type === 'W') return;
+        const kg = toKg(s.weight, h.unit), r = parseInt(s.reps, 10) || 1;
+        if (kg > bestKg) bestKg = kg;
+        const e1 = r > 1 ? kg * (1 + r / 30) : kg;
+        if (e1 > best1RM) best1RM = e1;
+      }));
+      return { bestKg, best1RM, hasHistory: hist.length > 0 };
+    }
+
+    function evalProgression(ex) {
+      const hist = getExHistory(ex.name);
+      if (!hist.length) return { status: 'none', last: null };
+      const latest = hist[0];
+      const workSets = latest.sets.filter(s => s.type !== 'W' && parseFloat(s.weight) > 0 && parseInt(s.reps, 10) > 0);
+      if (workSets.length >= Math.min(ex.sets || 2, 2) && workSets.every(s => parseInt(s.reps, 10) >= (ex.maxReps || 10))) {
+        return { status: 'up', last: latest, badge: `↑ LEVEL UP (${state.unit === 'kg' ? '+2.5kg' : '+5lb'})` };
+      }
+      const old = hist.filter(h => (Date.now() - h.timestamp) >= FOURTEEN_DAYS_MS);
+      if (old.length && workSets.length) {
+        const oldW = old[0].sets.filter(s => s.type !== 'W' && parseFloat(s.weight) > 0 && parseInt(s.reps, 10) > 0);
+        if (oldW.length) {
+          const latMax = Math.max(...workSets.map(s => toKg(s.weight, latest.unit)));
+          const oldMax = Math.max(...oldW.map(s => toKg(s.weight, old[0].unit)));
+          if (latMax <= oldMax + 0.1) return { status: 'stall', last: latest, badge: '⚠ 14-DAY STALL — TRY +1 SET' };
+        }
+      }
+      return { status: 'ok', last: latest };
+    }
+
+    function computeLifetimeMetrics() {
+      const use1RM = state.milestoneMode === '1rm';
+      const m = {
+        benchKg: 0, inclineKg: 0, squatKg: 0, rdlKg: 0, deadliftKg: 0, hingeKg: 0,
+        ohpKg: 0, pullupKg: 0, rowKg: 0, big3Kg: 0,
+        lifetimeVolKg: 0, bestSessionVolKg: 0, totalSets: 0, totalPRs: 0,
+        sessions: state.history.length, bestStreak: Math.max(state.bestStreak || 0, getCurrentStreak())
+      };
+      state.history.forEach(sess => {
+        const u = sess.unit || 'kg';
+        let sessVolKg = 0;
+        m.totalPRs += (sess.prCount || 0);
+        (sess.exercises || []).forEach(ex => {
+          const n = ex.name || '';
+          (ex.sets || []).forEach(s => {
+            if (s.type === 'W') return;
+            const kg = toKg(s.weight, u), r = parseInt(s.reps, 10) || 1;
+            if (kg > 0) {
+              m.totalSets++;
+              sessVolKg += kg * r;
+              const eff = use1RM && r > 1 ? kg * (1 + r / 30) : kg;
+              if (/(bench press|flat.*press|chest press)/i.test(n) && !/incline/i.test(n)) m.benchKg = Math.max(m.benchKg, eff);
+              if (/incline.*press/i.test(n)) m.inclineKg = Math.max(m.inclineKg, eff);
+              if (/(hack squat|pendulum squat|barbell.*squat|back squat|front squat|\bsquat\b)/i.test(n) && !/split|bulgarian|goblet/i.test(n)) m.squatKg = Math.max(m.squatKg, eff);
+              if (/(romanian deadlift|\brdl\b|stiff.*deadlift)/i.test(n)) m.rdlKg = Math.max(m.rdlKg, eff);
+              if (/\bdeadlift\b/i.test(n) && !/romanian|rdl|stiff|dumbbell/i.test(n)) m.deadliftKg = Math.max(m.deadliftKg, eff);
+              if (/(overhead.*press|shoulder press|military press|\bohp\b)/i.test(n)) m.ohpKg = Math.max(m.ohpKg, eff);
+              if (/(pull-up|pullup)/i.test(n)) m.pullupKg = Math.max(m.pullupKg, eff);
+              if (/(row|pulldown)/i.test(n)) m.rowKg = Math.max(m.rowKg, eff);
+            }
+          });
+        });
+        m.lifetimeVolKg += sessVolKg;
+        if (sessVolKg > m.bestSessionVolKg) m.bestSessionVolKg = sessVolKg;
+      });
+      m.hingeKg = Math.max(m.rdlKg, m.deadliftKg);
+      m.big3Kg = Math.round(m.benchKg + m.squatKg + m.hingeKg);
+      return m;
+    }
+
+    function getCompanionEvo(compId) {
+      const c = COMPANIONS[compId] || COMPANIONS.dragon;
+      const m = computeLifetimeMetrics();
+      let score = 0, label = '';
+      if (compId === 'dragon') { score = m.big3Kg + m.totalPRs * 45; label = `${score} Str Pts`; }
+      else if (compId === 'qilin') { score = m.bestStreak * 2 + m.sessions; label = `${score} Harmony Pts`; }
+      else if (compId === 'kunpeng') { score = Math.round(m.lifetimeVolKg); label = `${fromKg(score, state.unit).toLocaleString()} ${state.unit}`; }
+      else { score = m.totalSets + m.totalPRs * 5; label = `${score} Mastery Pts`; }
+
+      const th = c.evoThresholds;
+      let idx = 0;
+      for (let i = th.length - 1; i >= 0; i--) { if (score >= th[i]) { idx = i; break; } }
+      const isMax = idx === th.length - 1;
+      const minV = th[idx], nextV = isMax ? th[idx] : th[idx + 1];
+      const p = isMax ? 100 : Math.min(100, Math.round(((score - minV) / (nextV - minV)) * 100));
+      return { stage: idx + 1, name: c.stages[idx], nextName: isMax ? 'Max Stage' : c.stages[idx + 1], score, nextV, pct: p, isMax, label };
+    }
+
+    function checkAllNewAchievements() {
+      const m = computeLifetimeMetrics();
+      const newly = [];
+      Object.values(COMPANIONS).forEach(comp => {
+        comp.achievements.forEach(a => {
+          if (a.check(m) >= 100 && !state.unlockedAch.includes(a.id)) {
+            state.unlockedAch.push(a.id);
+            newly.push({ comp, ach: a });
+          }
+        });
+      });
+      return newly;
+    }
+
+    /* =========================================================================
+       8. STOPWATCH, REST TIMER & TAB NAVIGATION
+       ========================================================================= */
+    let swSec = 0, swRun = true;
+    setInterval(() => {
+      if (swRun && state.activeTab === 'workout' && getActiveDay().type === 'training') {
+        swSec++;
+        const el = document.getElementById('liveDur');
+        if (el) el.textContent = fmtDur(swSec);
+      }
+    }, 1000);
+    function fmtDur(s) { return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
+
+    let restTot = 90, restRem = 0, restLbl = '', restInt = null;
+    function updateRestBar() {
+      const bar = document.getElementById('restBar');
+      if (!bar) return;
+      if (restRem <= 0) { bar.classList.add('hidden'); return; }
+      bar.classList.remove('hidden');
+      document.getElementById('restTime').textContent = fmtDur(restRem);
+      document.getElementById('restLbl').textContent = restLbl || 'Rest Interval';
+      document.getElementById('restProg').style.width = `${Math.max(0, Math.round((restRem / restTot) * 100))}%`;
+    }
+    function startRest(sec, lbl) {
+      clearInterval(restInt);
+      restTot = Math.max(15, sec || 90); restRem = restTot; restLbl = lbl;
+      updateRestBar();
+      restInt = setInterval(() => {
+        restRem--; updateRestBar();
+        if (restRem <= 0) { clearInterval(restInt); playSound('restDone'); showToast('Rest complete — next set!'); }
+      }, 1000);
+    }
+    window.adjustRest = function(d) { restRem = Math.max(5, restRem + d); if (restRem > restTot) restTot = restRem; updateRestBar(); };
+    window.stopRest = function() { clearInterval(restInt); restRem = 0; updateRestBar(); };
+
+    window.switchTab = function(tab) {
+      state.activeTab = tab;
+      ['workout', 'routines', 'history', 'sanctuary'].forEach(t => {
+        const panel = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1));
+        if (panel) panel.classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      saveState();
+      renderCurrentTab();
+    };
+
+    function renderCurrentTab() {
+      if (state.activeTab === 'workout') renderWorkoutTab();
+      else if (state.activeTab === 'routines') renderRoutinesTab();
+      else if (state.activeTab === 'history') renderHistoryTab();
+      else if (state.activeTab === 'sanctuary') renderSanctuaryTab();
+    }
+
+    /* =========================================================================
+       9. TAB 1: LEDGER (WORKOUT)
+       ========================================================================= */
+    function renderWorkoutTab() {
+      const el = document.getElementById('tabWorkout');
+      const prog = getActiveProgram(), day = getActiveDay();
+      const comp = COMPANIONS[state.companionId] || COMPANIONS.dragon;
+      const streak = getCurrentStreak(), litToday = !!state.dayLog[todayKey()];
+
+      const weekHtml = Array.from({ length: 7 }, (_, i) => {
+        const dt = new Date(); dt.setDate(dt.getDate() - (6 - i));
+        const k = todayKey(dt), st = state.dayLog[k], isToday = i === 6;
+        const lbl = dt.toLocaleDateString(undefined, { weekday: 'narrow' });
+        const cls = `seal-box ${st === 'workout' ? 'workout' : st === 'shield' ? 'shield' : ''} ${isToday ? 'today' : ''}`;
+        const icon = st === 'workout' ? ICONS.sealCheck : st === 'shield' ? ICONS.shield : '';
+        return `<div class="seal-node"><div class="${cls}">${icon}</div><span class="seal-lbl">${lbl}</span></div>`;
+      }).join('');
+
+      let liveVol = 0, doneSets = 0, totalSets = 0, doneExercises = 0;
+      if (day.type === 'training') {
+        day.exercises.forEach(ex => {
+          const arr = ensureSets(day.id, ex);
+          let exDone = arr.length > 0;
+          arr.forEach(s => {
+            totalSets++;
+            if (s.done) { doneSets++; liveVol += (parseFloat(s.weight) || 0) * (parseInt(s.reps, 10) || 0); }
+            else exDone = false;
+          });
+          if (exDone) doneExercises++;
+        });
+      }
+      const progPct = totalSets ? Math.round((doneSets / totalSets) * 100) : 0;
+
+      let quote = comp.quotes.start;
+      if (day.type === 'rest') quote = comp.quotes.rest;
+      else if (lastQuoteOverride) quote = lastQuoteOverride;
+      else if (day.exercises.length > 1 && doneExercises === day.exercises.length - 1) quote = comp.quotes.last;
+      else if (doneSets > 0) quote = comp.quotes.mid;
+
+      const cycleHtml = prog.days.map((d, i) => `
+        <button type="button" class="cycle-tab ${i === prog.activeDayIndex ? 'active' : ''}" onclick="selectWorkoutDay(${i})">
+          ${i === prog.rotationStep ? '<span class="today-pip"></span>' : ''}
+          <span>D${i + 1} ${esc(d.shortLabel || d.name)}</span>
+        </button>
+      `).join('');
+
+      let bodyHtml = '';
+      if (day.type === 'rest') {
+        const nextIdx = (prog.rotationStep + 1) % prog.days.length;
+        const nextDay = prog.days[nextIdx];
+        bodyHtml = `
+          <div class="section-pad">
+            <div class="ink-frame" style="display:flex;flex-direction:column;gap:13px;padding:20px 16px;text-align:center">
+              <div class="label-cap" style="color:var(--jade)">Scheduled Recovery Scroll</div>
+              <div class="serif-cap" style="font-size:20px;font-weight:800">${esc(day.name)}</div>
+              <div style="font-size:15px;color:var(--ink-2);line-height:1.45">
+                Stamp your <strong>Jade Rest Shield (+30 XP)</strong> to keep your streak unbroken and advance to <strong>${esc(nextDay.name)}</strong>.
+              </div>
+              <button type="button" class="btn-seal btn-jade btn-block" onclick="claimRestShield()">${ICONS.shield}<span>Seal Rest Day &amp; Keep Streak</span></button>
+              <button type="button" class="btn-seal btn-well btn-block" onclick="selectWorkoutDay(${nextIdx})">Train Early (${esc(nextDay.name)})</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const exCards = day.exercises.map((ex, exIdx) => {
+          const sets = ensureSets(day.id, ex);
+          const allDone = sets.length > 0 && sets.every(s => s.done);
+          const pInfo = evalProgression(ex);
+          const prevSets = pInfo.last ? pInfo.last.sets : [];
+          let nCnt = 0;
+
+          const rows = sets.map((s, sIdx) => {
+            if (!s.type || s.type === 'N') nCnt++;
+            const tLbl = s.type === 'W' ? 'W' : s.type === 'D' ? 'D' : s.type === 'F' ? 'F' : nCnt;
+            const prev = prevSets[sIdx];
+            const prevTxt = prev && prev.weight && prev.reps ? `${prev.weight}×${prev.reps}` : '—';
+            return `
+              <div class="set-line ${s.done ? 'done' : ''} ${s.isPr ? 'pr-line' : ''}">
+                <button type="button" class="type-cell type-${s.type || 'N'}" onclick="cycleSetType('${day.id}','${ex.id}',${sIdx})">${tLbl}</button>
+                <button type="button" class="prev-cell ${prev && prev.weight ? 'has-prev' : ''}" onclick="fillPrev('${day.id}','${ex.id}',${sIdx},'${prev ? prev.weight : ''}','${prev ? prev.reps : ''}')">${prevTxt}</button>
+                <input type="number" inputmode="decimal" step="any" class="ledger-in" placeholder="${prev && prev.weight ? prev.weight : '0'}" value="${esc(s.weight)}"
+                  onchange="setField('${day.id}','${ex.id}',${sIdx},'weight',this.value)" />
+                <input type="number" inputmode="numeric" class="ledger-in" placeholder="${ex.minReps}-${ex.maxReps}" value="${esc(s.reps)}"
+                  onchange="setField('${day.id}','${ex.id}',${sIdx},'reps',this.value)" />
+                <button type="button" class="hanko-btn ${s.done ? 'stamped' : ''}" onclick="toggleSet(event,'${day.id}','${ex.id}',${sIdx})" aria-label="Stamp set">${ICONS.sealCheck}</button>
+                ${s.isPr ? `<div class="pr-seal-row">★ NEW ALL-TIME PR!</div>` : ''}
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <section class="ink-frame ex-ledger ${allDone ? 'ex-done' : ''}">
+              <div class="ex-head">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0">
+                  <span class="ex-name">${esc(ex.name)}</span>
+                  ${allDone ? `<span class="ribbon-tag ribbon-jade">SEALED</span>` : ''}
+                  ${pInfo.status === 'up' ? `<span class="ribbon-tag ribbon-gold">${pInfo.badge}</span>` : ''}
+                  ${pInfo.status === 'stall' ? `<span class="ribbon-tag ribbon-vermilion">${pInfo.badge}</span>` : ''}
+                </div>
+                <button type="button" class="icon-seal" style="width:30px;height:30px" onclick="openExMenu('${day.id}',${exIdx})">${ICONS.more}</button>
+              </div>
+              ${ex.note ? `<div class="ex-note">${esc(ex.note)}</div>` : ''}
+              <div class="ledger-cols"><div>Set</div><div class="col-prev">Prev</div><div>${state.unit.toUpperCase()}</div><div>Reps</div><div>Seal</div></div>
+              <div>${rows}</div>
+              <button type="button" class="add-row-btn" onclick="addSet('${day.id}','${ex.id}')">${ICONS.plus}<span>Add Set</span></button>
+            </section>
+          `;
+        }).join('');
+
+        const dashOff = 400 - (progPct / 100) * 400;
+        bodyHtml = `
+          <div class="metrics-ledger">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="label-cap">Ledger Completion</span>
+              <span class="mono" style="font-size:11.5px;font-weight:800;color:var(--vermilion)">${progPct}%</span>
+            </div>
+            <div class="brush-wrap">
+              <svg width="100%" height="12" viewBox="0 0 400 12" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="brushGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#B22222"/><stop offset="100%" stop-color="#C9972E"/>
+                  </linearGradient>
+                </defs>
+                <path d="M2 7 Q 100 4, 200 7 T 398 6" fill="none" stroke="var(--rule)" stroke-width="6" stroke-linecap="round"/>
+                <path d="M2 7 Q 100 4, 200 7 T 398 6" fill="none" stroke="url(#brushGrad)" stroke-width="6" stroke-linecap="round"
+                  stroke-dasharray="400" stroke-dashoffset="${dashOff}" style="transition:stroke-dashoffset 0.35s ease"/>
+              </svg>
+            </div>
+            <div class="metrics-grid">
+              <div class="m-col" onclick="swRun=!swRun;showToast(swRun?'Chronometer resumed':'Chronometer paused')" style="cursor:pointer">
+                <span class="label-cap">Duration</span><span id="liveDur" class="m-num" style="color:var(--prussian)">${fmtDur(swSec)}</span>
+              </div>
+              <div class="m-col"><span class="label-cap">Volume</span><span class="m-num">${Math.round(liveVol).toLocaleString()} ${state.unit}</span></div>
+              <div class="m-col"><span class="label-cap">Sets</span><span class="m-num">${doneSets} / ${totalSets}</span></div>
+              ${sessionCombo >= 2 ? `<span class="ribbon-tag ribbon-vermilion">${sessionCombo}× COMBO</span>` : ''}
+            </div>
+          </div>
+          ${exCards || `<div style="padding:36px 16px;text-align:center;color:var(--ink-2)">No exercises in this scroll yet.</div>`}
+          <div class="section-pad">
+            <button type="button" class="btn-seal btn-well btn-block" onclick="openExercisePicker('add','${day.id}',-1)">${ICONS.plus}<span>Add Exercise</span></button>
+            <button type="button" class="btn-seal btn-vermilion btn-block" onclick="finishWorkout()">Seal Workout &amp; Claim Victory</button>
+          </div>
+        `;
+      }
+
+      el.innerHTML = `
+        <div class="sticky-top">
+          <div class="nav-header">
+            <button type="button" class="hanko-streak ${litToday ? 'lit' : ''}" onclick="switchTab('sanctuary')">${ICONS.flame}<span>${streak}</span></button>
+            <div class="serif-cap truncate" style="font-size:14.5px;font-weight:800">${esc(day.name)}</div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <button type="button" class="icon-seal ${state.soundOn ? 'lit' : ''}" onclick="toggleSound()" title="Toggle Sound">${state.soundOn ? ICONS.soundOn : ICONS.soundOff}</button>
+              <button type="button" class="icon-seal" onclick="openPlateCalc()" title="Plate Calculator">${ICONS.calc}</button>
+            </div>
+          </div>
+          <div class="seal-strip">${weekHtml}</div>
+          <div class="ledger-banner">
+            <div class="mini-diorama" id="miniDioramaBox" onclick="switchTab('sanctuary')">
+              <canvas id="miniCompCanvas"></canvas>
+            </div>
+            <div class="speech-scroll">
+              <strong>${comp.name}</strong>
+              <span>${esc(quote)}</span>
+            </div>
+          </div>
+          <div class="cycle-strip">${cycleHtml}</div>
+        </div>
+        ${bodyHtml}
+      `;
+      attachPointerParallax(document.getElementById('miniDioramaBox'));
+    }
+
+    window.toggleSound = function() { state.soundOn = !state.soundOn; saveState(); renderCurrentTab(); showToast(state.soundOn ? 'Soundscape On' : 'Soundscape Muted'); };
+    window.selectWorkoutDay = function(idx) { getActiveProgram().activeDayIndex = idx; lastQuoteOverride = null; saveState(); renderWorkoutTab(); };
+    window.cycleSetType = function(dayId, exId, sIdx) {
+      const s = state.activeSets[dayId]?.[exId]?.[sIdx]; if (!s) return;
+      const o = ['N','W','D','F']; s.type = o[(o.indexOf(s.type || 'N') + 1) % o.length]; saveState(); renderWorkoutTab();
+    };
+    window.fillPrev = function(dayId, exId, sIdx, w, r) {
+      if (!w && !r) return;
+      const s = state.activeSets[dayId]?.[exId]?.[sIdx]; if (!s) return;
+      if (w) s.weight = w; if (r) s.reps = r; saveState(); renderWorkoutTab();
+    };
+    window.setField = function(dayId, exId, sIdx, f, v) {
+      const s = state.activeSets[dayId]?.[exId]?.[sIdx]; if (!s) return;
+      s[f] = v; saveState(); if (s.done) renderWorkoutTab();
+    };
+    window.toggleSet = function(ev, dayId, exId, sIdx) {
+      const s = state.activeSets[dayId]?.[exId]?.[sIdx]; if (!s) return;
+      const day = getActiveProgram().days.find(d => d.id === dayId);
+      const ex = day?.exercises.find(e => e.id === exId);
+      s.done = !s.done;
+      if (s.done && ex) {
+        const prev = getExHistory(ex.name)[0]?.sets?.[sIdx];
+        if (!s.weight && prev?.weight) s.weight = prev.weight;
+        if (!s.reps && prev?.reps) s.reps = prev.reps;
+
+        const kg = toKg(s.weight, state.unit), reps = parseInt(s.reps, 10) || 1;
+        const best = getAllTimeBest(ex.name);
+        const e1 = reps > 1 ? kg * (1 + reps / 30) : kg;
+        const isPr = s.type !== 'W' && best.hasHistory && kg > 0 && (kg > best.bestKg + 0.05 || e1 > best.best1RM + 0.2);
+        s.isPr = isPr;
+
+        sessionCombo++;
+        const rect = ev.currentTarget.getBoundingClientRect();
+        spawnMicroBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, isPr);
+        if (isPr) {
+          playSound('pr');
+          lastQuoteOverride = (COMPANIONS[state.companionId] || COMPANIONS.dragon).quotes.pr;
+          spawnXpFloat(rect.left + 14, rect.top - 8, '★ PR! +30 XP', '#B8860B');
+        } else {
+          playSound('set');
+          spawnXpFloat(rect.left + 14, rect.top - 8, '+15 XP', '#B22222');
+        }
+        startRest(ex.restSec || 120, ex.name);
+      } else { s.isPr = false; }
+      saveState(); renderWorkoutTab();
+    };
+    window.addSet = function(dayId, exId) {
+      const ex = getActiveProgram().days.find(d => d.id === dayId)?.exercises.find(e => e.id === exId); if (!ex) return;
+      ex.sets = (ex.sets || 1) + 1;
+      const arr = ensureSets(dayId, ex);
+      if (arr.length >= 2) arr[arr.length - 1].weight = arr[arr.length - 2].weight || '';
+      saveState(); renderWorkoutTab();
+    };
+    window.claimRestShield = function() {
+      const prog = getActiveProgram();
+      state.dayLog[todayKey()] = 'shield'; state.xp += 30; getCurrentStreak();
+      prog.rotationStep = (prog.activeDayIndex + 1) % prog.days.length;
+      prog.activeDayIndex = prog.rotationStep;
+      playSound('shield'); saveState(); renderWorkoutTab();
+      showToast('Jade Rest Shield stamped · +30 XP');
+    };
+
+    window.finishWorkout = function() {
+      const prog = getActiveProgram(), day = getActiveDay();
+      const prevEvo = getCompanionEvo(state.companionId);
+      const loggedEx = [];
+      let totalVol = 0, setsLogged = 0, prCount = 0;
+
+      day.exercises.forEach(ex => {
+        const arr = ensureSets(day.id, ex);
+        const prevHist = getExHistory(ex.name), best = getAllTimeBest(ex.name), snap = [];
+        let hitPrEx = false;
+        arr.forEach((s, idx) => {
+          const prev = prevHist[0]?.sets?.[idx];
+          const w = s.weight !== '' ? s.weight : (s.done && prev?.weight ? prev.weight : '');
+          const r = s.reps !== '' ? s.reps : (s.done && prev?.reps ? prev.reps : '');
+          if (w !== '' || r !== '') {
+            const kg = toKg(w, state.unit), reps = parseInt(r, 10) || 1;
+            const e1 = reps > 1 ? kg * (1 + reps / 30) : kg;
+            const isPr = s.isPr || (s.type !== 'W' && best.hasHistory && kg > 0 && (kg > best.bestKg + 0.05 || e1 > best.best1RM + 0.2));
+            if (isPr) hitPrEx = true;
+            snap.push({ type: s.type || 'N', weight: w, reps: r, isPr });
+            totalVol += (parseFloat(w) || 0) * reps;
+            setsLogged++;
+          }
+        });
+        if (hitPrEx) prCount++;
+        if (snap.length) loggedEx.push({ name: ex.name, sets: snap });
+        state.activeSets[day.id][ex.id] = arr.map(s => ({ type: s.type || 'N', weight: '', reps: '', done: false, isPr: false }));
+      });
+
+      const dur = swSec; swSec = 0; sessionCombo = 0; lastQuoteOverride = null; stopRest();
+      state.history.push({
+        id: uid('sess'), timestamp: Date.now(), programName: prog.name, dayName: day.name,
+        durationSec: dur, unit: state.unit, volume: Math.round(totalVol), prCount,
+        companionId: state.companionId, exercises: loggedEx
+      });
+
+      const earnedXp = 100 + setsLogged * 10 + prCount * 30;
+      state.xp += earnedXp;
+      state.dayLog[todayKey()] = 'workout';
+      const newStreak = getCurrentStreak();
+      const newEvo = getCompanionEvo(state.companionId);
+      const evolved = newEvo.stage > prevEvo.stage;
+
+      prog.rotationStep = (prog.activeDayIndex + 1) % prog.days.length;
+      prog.activeDayIndex = prog.rotationStep;
+      const newlyUnlocked = checkAllNewAchievements();
+      saveState(); renderWorkoutTab();
+
+      playCompanionTheater(state.companionId, newlyUnlocked.length ? 'achievement' : 'victory', () => {
+        openVictoryModal({ dayName: day.name, dur, vol: Math.round(totalVol), setsLogged, prCount, earnedXp, newStreak, evolved, newEvo, newlyUnlocked });
+      });
+    };
+
+    function openVictoryModal(v) {
+      const comp = COMPANIONS[state.companionId] || COMPANIONS.dragon;
+      openSheet('Victory Scroll', `
+        <div style="text-align:center;padding:4px 0">
+          <span class="ribbon-tag ribbon-vermilion" style="font-size:12px;padding:4px 12px">${ICONS.flame} ${v.newStreak} DAY STREAK</span>
+          <div class="serif-cap" style="font-size:19px;font-weight:800;margin-top:8px">${esc(v.dayName)} Sealed</div>
+          <div class="mono" style="font-size:12px;color:var(--ink-2);margin-top:2px">+${v.earnedXp} XP · ${comp.name}: ${v.newEvo.label}</div>
+        </div>
+        ${v.evolved ? `
+          <div class="ink-frame" style="border-color:var(--gold);background:var(--gold-tint);text-align:center;padding:10px">
+            <div class="label-cap" style="color:var(--gold)">★ Companion Evolution ★</div>
+            <div class="serif-cap" style="font-size:15px;font-weight:800;margin-top:2px">${comp.name} → ${v.newEvo.name}</div>
+          </div>
+        ` : ''}
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+          <div class="ink-frame" style="text-align:center;padding:10px"><div class="label-cap">Volume</div><div class="mono" style="font-size:17px;font-weight:800;color:var(--jade);margin-top:2px">${v.vol.toLocaleString()} ${state.unit}</div></div>
+          <div class="ink-frame" style="text-align:center;padding:10px"><div class="label-cap">Records</div><div class="mono" style="font-size:17px;font-weight:800;color:var(--vermilion);margin-top:2px">${v.prCount}</div></div>
+          <div class="ink-frame" style="text-align:center;padding:10px"><div class="label-cap">Sets</div><div class="mono" style="font-size:15px;font-weight:800;margin-top:2px">${v.setsLogged}</div></div>
+          <div class="ink-frame" style="text-align:center;padding:10px"><div class="label-cap">Duration</div><div class="mono" style="font-size:15px;font-weight:800;margin-top:2px">${fmtDur(v.dur)}</div></div>
+        </div>
+        ${v.newlyUnlocked.map(item => `
+          <div class="ink-frame" style="border-color:var(--gold);background:var(--gold-tint);display:flex;flex-direction:column;gap:7px">
+            <div class="label-cap" style="color:var(--gold)">★ Achievement Unlocked (${item.comp.name})</div>
+            <div class="serif-cap" style="font-size:14px;font-weight:800">${item.ach.name}</div>
+            <button type="button" class="btn-seal btn-seal-sm btn-gold" onclick="playCompanionTheater('${item.comp.id}','achievement')">✦ Watch Painterly Show</button>
+          </div>
+        `).join('')}
+        <button type="button" class="btn-seal btn-vermilion btn-block" onclick="closeSheet()">Close Scroll</button>
+      `);
+    }
+
+    /* =========================================================================
+       10. TAB 2: SCROLLS (PROGRAM STUDIO & EXERCISE PICKER)
+       ========================================================================= */
+    function renderRoutinesTab() {
+      const el = document.getElementById('tabRoutines'), prog = getActiveProgram();
+      el.innerHTML = `
+        <div class="sticky-top">
+          <div class="nav-header">
+            <div class="serif-cap" style="font-size:15px;font-weight:800">Training Scrolls</div>
+            <button type="button" class="btn-seal btn-seal-xs btn-vermilion" onclick="openProgramSwitcher()">7 Presets</button>
+          </div>
+        </div>
+        <div class="section-pad">
+          <div class="ink-frame" style="display:flex;flex-direction:column;gap:10px">
+            <div class="label-cap">Active Program (${prog.days.length}-Day Cycle)</div>
+            <input type="text" class="field" style="font-family:var(--font-display);font-weight:700" value="${esc(prog.name)}" onchange="getActiveProgram().name=this.value.trim()||'My Program';saveState()" />
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <button type="button" class="btn-seal btn-seal-sm btn-well" onclick="addCycleDay('training')">+ Training Day</button>
+              <button type="button" class="btn-seal btn-seal-sm btn-well" onclick="addCycleDay('rest')">+ Rest Day</button>
+            </div>
+          </div>
+          ${prog.days.map((d, idx) => `
+            <div class="ink-frame" style="display:flex;flex-direction:column;gap:9px">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                <div style="display:flex;align-items:center;gap:8px;min-width:0">
+                  <span class="ribbon-tag ${d.type === 'rest' ? 'ribbon-jade' : 'ribbon-vermilion'}">D${idx+1}</span>
+                  <span class="serif-cap truncate" style="font-size:14px;font-weight:700">${esc(d.name)}</span>
+                </div>
+                <button type="button" class="icon-seal" style="width:30px;height:30px" onclick="openDayEditorMenu(${idx})">${ICONS.more}</button>
+              </div>
+              ${d.type === 'training' ? `
+                <div style="font-size:13.5px;color:var(--ink-2);line-height:1.4">${d.exercises.length ? d.exercises.map(e => `${esc(e.name)} (${e.sets}×${e.minReps}-${e.maxReps})`).join(' · ') : 'No exercises yet'}</div>
+                <div style="display:flex;gap:8px">
+                  <button type="button" class="btn-seal btn-seal-sm btn-vermilion" style="flex:1" onclick="getActiveProgram().activeDayIndex=${idx};saveState();switchTab('workout')">Open Ledger</button>
+                  <button type="button" class="btn-seal btn-seal-sm btn-well" onclick="openExercisePicker('add','${d.id}',-1)">+ Exercise</button>
+                </div>
+              ` : `<div style="font-size:13.5px;font-style:italic;color:var(--ink-2)">Scheduled Rest &amp; Jade Shield Recovery Day</div>`}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    window.addCycleDay = function(type) {
+      const p = getActiveProgram(); if (p.days.length >= 14) { showToast('Max 14 days per cycle'); return; }
+      const n = p.days.length + 1;
+      p.days.push(type === 'rest' ? mkDay('Rest Day','Rest','rest',[]) : mkDay(`Day ${n}`,`Day ${n}`,'training',[]));
+      saveState(); renderRoutinesTab();
+    };
+    window.openDayEditorMenu = function(idx) {
+      const p = getActiveProgram(), d = p.days[idx];
+      openSheet(`Edit Day ${idx + 1}`, `
+        <div style="display:grid;grid-template-columns:1fr 110px;gap:8px">
+          <input id="edDayName" class="field" value="${esc(d.name)}" /><input id="edDayShort" class="field" value="${esc(d.shortLabel)}" />
+        </div>
+        <button type="button" class="btn-seal btn-vermilion btn-block" onclick="saveDayMeta(${idx})">Save Title</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button type="button" class="btn-seal btn-seal-sm btn-well" onclick="moveCycleDay(${idx},-1)" ${idx===0?'disabled':''}>Move Up</button>
+          <button type="button" class="btn-seal btn-seal-sm btn-well" onclick="moveCycleDay(${idx},1)" ${idx===p.days.length-1?'disabled':''}>Move Down</button>
+        </div>
+        <button type="button" class="action-item" onclick="toggleCycleDayType(${idx})"><span>Switch to ${d.type==='rest'?'Training Day':'Rest Day'}</span></button>
+        <button type="button" class="action-item" onclick="duplicateCycleDay(${idx})"><span>Duplicate Day</span></button>
+        ${p.days.length > 1 ? `<button type="button" class="action-item danger" onclick="deleteCycleDay(${idx})"><span>Delete Day</span>${ICONS.trash}</button>` : ''}
+      `);
+    };
+    window.saveDayMeta = function(idx) { const d = getActiveProgram().days[idx]; d.name = document.getElementById('edDayName').value.trim() || d.name; d.shortLabel = document.getElementById('edDayShort').value.trim() || d.name; saveState(); closeSheet(); renderRoutinesTab(); };
+    window.moveCycleDay = function(idx, dir) { const arr = getActiveProgram().days, t = idx + dir; if (t < 0 || t >= arr.length) return; [arr[idx], arr[t]] = [arr[t], arr[idx]]; saveState(); closeSheet(); renderRoutinesTab(); };
+    window.toggleCycleDayType = function(idx) { const d = getActiveProgram().days[idx]; d.type = d.type === 'rest' ? 'training' : 'rest'; if (d.type === 'rest') d.shortLabel = 'Rest'; saveState(); closeSheet(); renderRoutinesTab(); };
+    window.duplicateCycleDay = function(idx) { const p = getActiveProgram(); if (p.days.length >= 14) return; const c = JSON.parse(JSON.stringify(p.days[idx])); c.id = uid('day'); c.name += ' (Copy)'; c.exercises.forEach(e => e.id = uid('ex')); p.days.splice(idx + 1, 0, c); saveState(); closeSheet(); renderRoutinesTab(); };
+    window.deleteCycleDay = function(idx) { const p = getActiveProgram(); if (p.days.length <= 1) return; p.days.splice(idx, 1); if (p.activeDayIndex >= p.days.length) p.activeDayIndex = 0; if (p.rotationStep >= p.days.length) p.rotationStep = 0; saveState(); closeSheet(); renderRoutinesTab(); };
+
+    window.openProgramSwitcher = function() {
+      const presets = buildPresets();
+      openSheet('Program Presets & Profiles', `
+        <div style="font-size:13.5px;color:var(--ink-2)">Switching splits preserves all Companion Evolutions, Streaks, and Exercise History.</div>
+        <button type="button" class="btn-seal btn-seal-sm btn-well btn-block" onclick="saveCurrentAsProfile()">Save Current Program as Profile</button>
+        ${state.programs.length > 1 ? `
+          <div class="label-cap" style="margin-top:4px">Saved Profiles</div>
+          ${state.programs.map(p => `
+            <div class="ink-frame" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px">
+              <div style="min-width:0"><div class="truncate" style="font-weight:700">${esc(p.name)}</div><div class="mono" style="font-size:11px;color:var(--ink-2)">${p.days.length}-Day Cycle ${p.id===state.activeProgramId?'· Active':''}</div></div>
+              <div style="display:flex;gap:6px">
+                ${p.id!==state.activeProgramId ? `<button type="button" class="btn-seal btn-seal-xs btn-jade" onclick="state.activeProgramId='${p.id}';saveState();closeSheet();renderRoutinesTab()">Load</button>` : ''}
+                ${state.programs.length>1 ? `<button type="button" class="btn-seal btn-seal-xs btn-danger" onclick="deleteProfile('${p.id}')">Del</button>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        ` : ''}
+        <div class="label-cap" style="margin-top:4px">7 Built-In Split Presets</div>
+        ${presets.map(pr => `
+          <div class="ink-frame" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px">
+            <div style="min-width:0"><div class="serif-cap" style="font-size:12.5px;font-weight:700">${esc(pr.name)}</div><div style="font-size:12.5px;color:var(--ink-2);margin-top:2px">${esc(pr.desc)}</div></div>
+            <button type="button" class="btn-seal btn-seal-xs btn-vermilion" onclick="applyPreset('${pr.id}')">Use</button>
+          </div>
+        `).join('')}
+      `);
+    };
+    window.saveCurrentAsProfile = function() { const c = JSON.parse(JSON.stringify(getActiveProgram())); c.id = uid('prog'); c.name += ' (Saved)'; state.programs.push(c); saveState(); openProgramSwitcher(); showToast('Saved to Profiles'); };
+    window.deleteProfile = function(id) { if (state.programs.length <= 1) return; state.programs = state.programs.filter(p => p.id !== id); if (state.activeProgramId === id) state.activeProgramId = state.programs[0].id; saveState(); openProgramSwitcher(); };
+    window.applyPreset = function(pid) {
+      const pr = buildPresets().find(x => x.id === pid); if (!pr) return;
+      const np = { id: uid('prog'), name: pr.name, rotationStep: 0, activeDayIndex: 0, days: pr.days };
+      const idx = state.programs.findIndex(p => p.id === state.activeProgramId);
+      if (idx >= 0) state.programs[idx] = np; else state.programs.push(np);
+      state.activeProgramId = np.id; saveState(); closeSheet(); renderRoutinesTab(); showToast(`Loaded ${pr.name}`);
+    };
+
+    window.openExMenu = function(dayId, exIdx) {
+      const day = getActiveProgram().days.find(d => d.id === dayId), ex = day?.exercises[exIdx]; if (!ex) return;
+      openSheet(ex.name, `
+        <button type="button" class="action-item" onclick="closeSheet();openExercisePicker('swap','${dayId}',${exIdx})"><span>Swap Exercise</span>${ICONS.swap}</button>
+        <button type="button" class="action-item" onclick="openExGuide('${dayId}',${exIdx})"><span>Instructions</span>${ICONS.chevRight}</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button type="button" class="btn-seal btn-seal-sm btn-well" onclick="moveEx('${dayId}',${exIdx},-1)" ${exIdx===0?'disabled':''}>Move Up</button>
+          <button type="button" class="btn-seal btn-seal-sm btn-well" onclick="moveEx('${dayId}',${exIdx},1)" ${exIdx===day.exercises.length-1?'disabled':''}>Move Down</button>
+        </div>
+        ${(ex.sets||1) > 1 ? `<button type="button" class="action-item" onclick="removeLastSet('${dayId}','${ex.id}');closeSheet()"><span>Remove Last Set</span></button>` : ''}
+        <button type="button" class="action-item danger" onclick="removeEx('${dayId}',${exIdx});closeSheet()"><span>Remove Exercise</span>${ICONS.trash}</button>
+      `);
+    };
+    window.openExGuide = function(dayId, exIdx) {
+      const ex = getActiveProgram().days.find(d => d.id === dayId)?.exercises[exIdx]; if (!ex) return;
+      const m = exerciseCatalog.find(c => normName(c.name) === normName(ex.name));
+      const steps = ex.instructions?.length ? ex.instructions : (m?.instructions || []);
+      openSheet(ex.name, `
+        <div class="label-cap">${esc(ex.muscle)} · ${esc((ex.equipment || 'gym').toUpperCase())}</div>
+        ${steps.length ? `<ol style="padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.45">${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>` : `<div style="font-size:15px;color:var(--ink-2)">Control the eccentric and train within 1–2 reps of failure.</div>`}
+      `);
+    };
+    window.moveEx = function(dayId, idx, dir) { const day = getActiveProgram().days.find(d => d.id === dayId), t = idx + dir; if (!day || t < 0 || t >= day.exercises.length) return; [day.exercises[idx], day.exercises[t]] = [day.exercises[t], day.exercises[idx]]; saveState(); closeSheet(); renderCurrentTab(); };
+    window.removeLastSet = function(dayId, exId) { const ex = getActiveProgram().days.find(d => d.id === dayId)?.exercises.find(e => e.id === exId); if (!ex || ex.sets <= 1) return; ex.sets--; state.activeSets[dayId]?.[exId]?.pop(); saveState(); renderWorkoutTab(); };
+    window.removeEx = function(dayId, idx) { getActiveProgram().days.find(d => d.id === dayId)?.exercises.splice(idx, 1); saveState(); renderCurrentTab(); };
+
+    let pSt = { mode: 'add', dayId: null, swapIdx: -1, muscle: 'all', q: '', custom: false };
+    const MUSCLES = ['all','chest','lats','middle back','quadriceps','hamstrings','glutes','shoulders','biceps','triceps','calves','abdominals'];
+    window.openExercisePicker = function(mode, dayId, swapIdx) { pSt = { mode, dayId, swapIdx, muscle: 'all', q: '', custom: false }; renderPicker(); };
+    function renderPicker() {
+      openSheet(pSt.mode === 'swap' ? 'Swap Exercise' : 'Add Exercise', `
+        <div class="seg" style="width:100%">
+          <button type="button" class="seg-btn ${!pSt.custom?'active':''}" style="flex:1" onclick="pSt.custom=false;renderPicker()">Library (${exerciseCatalog.length})</button>
+          <button type="button" class="seg-btn ${pSt.custom?'active':''}" style="flex:1" onclick="pSt.custom=true;renderPicker()">Custom</button>
+        </div>
+        ${pSt.custom ? `
+          <input id="cName" class="field" placeholder="Exercise Name" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input id="cMuscle" class="field" placeholder="Muscle" /><input id="cEquip" class="field" placeholder="Equipment" /></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><input id="cSets" class="field mono" type="number" value="3" /><input id="cMin" class="field mono" type="number" value="8" /><input id="cMax" class="field mono" type="number" value="12" /></div>
+          <button type="button" class="btn-seal btn-vermilion btn-block" onclick="saveCustomEx()">Save Exercise</button>
+        ` : `
+          <input class="field" placeholder="Search exercises..." value="${esc(pSt.q)}" oninput="pSt.q=this.value;renderPickerList()" />
+          <div class="chip-row">${MUSCLES.map(m => `<button type="button" class="chip ${pSt.muscle===m?'active':''}" onclick="pSt.muscle='${m}';renderPicker()">${m}</button>`).join('')}</div>
+          <div id="pResults" style="display:flex;flex-direction:column;gap:8px"></div>
+        `}
+      `);
+      if (!pSt.custom) renderPickerList();
+    }
+    window.renderPickerList = function() {
+      const box = document.getElementById('pResults'); if (!box) return;
+      const q = pSt.q.trim().toLowerCase();
+      const list = exerciseCatalog.filter(it => (!q || it.name.toLowerCase().includes(q) || (it.primaryMuscles||[]).join(' ').toLowerCase().includes(q)) && (pSt.muscle === 'all' || (it.primaryMuscles||[]).some(m => m.toLowerCase() === pSt.muscle))).slice(0, 45);
+      window._pList = list;
+      box.innerHTML = list.map((it, i) => `
+        <div class="ink-frame" style="padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div style="min-width:0"><div class="truncate" style="font-weight:700">${esc(it.name)}</div><div class="label-cap" style="margin-top:2px">${esc((it.primaryMuscles||['General']).join(', '))} · ${esc(it.equipment||'gym')}</div></div>
+          <button type="button" class="btn-seal btn-seal-xs btn-jade" onclick="pickEx(${i})">${pSt.mode==='swap'?'Swap':'Add'}</button>
+        </div>
+      `).join('') || `<div style="text-align:center;padding:18px;color:var(--ink-2)">No matches</div>`;
+    };
+    window.pickEx = function(i) {
+      const it = window._pList?.[i], day = getActiveProgram().days.find(d => d.id === pSt.dayId); if (!it || !day) return;
+      const prev = pSt.mode === 'swap' ? day.exercises[pSt.swapIdx] : null;
+      const ex = mkEx(it.name, (it.primaryMuscles||['General']).join(', '), prev?.sets||3, prev?.minReps||8, prev?.maxReps||12, prev?.restSec||120, it.equipment||'gym', '');
+      ex.instructions = it.instructions || [];
+      if (pSt.mode === 'swap' && pSt.swapIdx >= 0) day.exercises[pSt.swapIdx] = ex; else day.exercises.push(ex);
+      saveState(); closeSheet(); renderCurrentTab(); showToast(`${ex.name} added`);
+    };
+    window.saveCustomEx = function() {
+      const name = document.getElementById('cName').value.trim(), day = getActiveProgram().days.find(d => d.id === pSt.dayId); if (!name || !day) return;
+      const ex = mkEx(name, document.getElementById('cMuscle').value.trim()||'Custom', parseInt(document.getElementById('cSets').value,10)||3, parseInt(document.getElementById('cMin').value,10)||8, parseInt(document.getElementById('cMax').value,10)||12, 120, document.getElementById('cEquip').value.trim()||'gym');
+      if (pSt.mode === 'swap' && pSt.swapIdx >= 0) day.exercises[pSt.swapIdx] = ex; else day.exercises.push(ex);
+      saveState(); closeSheet(); renderCurrentTab(); showToast(`${ex.name} saved`);
+    };
+
+    window.openPlateCalc = function() {
+      const defBar = state.unit === 'lbs' ? 45 : 20;
+      openSheet('Iron Plate Calculator', `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div><label class="label-cap" style="display:block;margin-bottom:5px">Target (${state.unit.toUpperCase()})</label><input id="pcT" class="field mono" type="number" value="${state.unit==='lbs'?225:100}" oninput="calcPlates()" /></div>
+          <div><label class="label-cap" style="display:block;margin-bottom:5px">Bar / Sled</label>
+            <select id="pcB" class="field" onchange="calcPlates()">
+              <option value="20" ${defBar===20?'selected':''}>20 kg Bar</option><option value="15">15 kg Bar</option>
+              <option value="45" ${defBar===45?'selected':''}>45 lb Bar</option><option value="0">0 (Sled)</option>
+            </select>
+          </div>
+        </div>
+        <div id="pcDiag" class="barbell-diag"></div>
+        <div id="pcBrk" class="mono" style="font-size:12.5px;font-weight:700;color:var(--ink-2);text-align:center"></div>
+      `);
+      calcPlates();
+    };
+    window.calcPlates = function() {
+      const t = parseFloat(document.getElementById('pcT')?.value) || 0, b = parseFloat(document.getElementById('pcB')?.value) || 0;
+      let rem = Math.max(0, (t - b) / 2);
+      const pl = state.unit === 'lbs'
+        ? [{w:45,h:58,c:'#254E6B'},{w:35,h:52,c:'#B8860B'},{w:25,h:46,c:'#2D6A4F'},{w:10,h:36,c:'#6B5E51'},{w:5,h:28,c:'#968778'},{w:2.5,h:22,c:'#2C251F'}]
+        : [{w:25,h:58,c:'#B22222'},{w:20,h:56,c:'#254E6B'},{w:15,h:50,c:'#B8860B'},{w:10,h:44,c:'#2D6A4F'},{w:5,h:34,c:'#6B5E51'},{w:2.5,h:26,c:'#968778'},{w:1.25,h:20,c:'#2C251F'}];
+      const used = []; pl.forEach(p => { while (rem + 0.001 >= p.w) { used.push(p); rem -= p.w; } });
+      const diag = document.getElementById('pcDiag'), brk = document.getElementById('pcBrk');
+      if (!used.length) { diag.innerHTML = `<span style="font-size:13px;color:var(--ink-2)">Bar only</span>`; brk.textContent = `${b} ${state.unit}`; return; }
+      diag.innerHTML = `<div style="width:26px;height:8px;background:var(--ink-3)"></div><div style="width:6px;height:20px;background:var(--ink-2);margin-right:2px"></div>${used.map(p=>`<div style="width:12px;height:${p.h}px;background:${p.c};border:1px solid var(--ink);margin-right:2px"></div>`).join('')}<div style="width:20px;height:8px;background:var(--ink-3)"></div>`;
+      const cnt = {}; used.forEach(p => cnt[p.w] = (cnt[p.w] || 0) + 1);
+      brk.textContent = 'Per side: ' + Object.entries(cnt).map(([w,c]) => `${c} × ${w} ${state.unit}`).join(' + ');
+    };
+
+    /* =========================================================================
+       11. TAB 3: CHRONICLE (HISTORY, THEMES, BACKUPS & DEMO)
+       ========================================================================= */
+    function renderHistoryTab() {
+      const el = document.getElementById('tabHistory');
+      const sorted = [...state.history].sort((a, b) => b.timestamp - a.timestamp);
+      const m = computeLifetimeMetrics();
+      el.innerHTML = `
+        <div class="sticky-top"><div class="nav-header"><div class="serif-cap" style="font-size:15px;font-weight:800">Chronicle &amp; Settings</div></div></div>
+        <div class="section-pad">
+          <div class="ink-frame" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center">
+            <div><div class="label-cap">Workouts</div><div class="mono" style="font-size:18px;font-weight:800;margin-top:2px">${m.sessions}</div></div>
+            <div><div class="label-cap">Best Streak</div><div class="mono" style="font-size:18px;font-weight:800;margin-top:2px;color:var(--vermilion)">${m.bestStreak}d</div></div>
+            <div><div class="label-cap">PRs Sealed</div><div class="mono" style="font-size:18px;font-weight:800;margin-top:2px;color:var(--gold)">${m.totalPRs}</div></div>
+          </div>
+
+          <div class="label-cap">Archival Preferences</div>
+          <div class="list-ledger">
+            <div class="list-row"><span style="font-weight:600">Grimoire Theme</span>
+              <div class="seg">
+                <button type="button" class="seg-btn ${state.theme==='scroll'?'active':''}" onclick="state.theme='scroll';applyTheme();saveState();renderHistoryTab()">Ink Scroll</button>
+                <button type="button" class="seg-btn ${state.theme==='lacquer'?'active':''}" onclick="state.theme='lacquer';applyTheme();saveState();renderHistoryTab()">Lacquer</button>
+              </div>
+            </div>
+            <div class="list-row"><span style="font-weight:600">Weight Unit</span>
+              <div class="seg">
+                <button type="button" class="seg-btn ${state.unit==='kg'?'active':''}" onclick="state.unit='kg';saveState();renderHistoryTab()">KG</button>
+                <button type="button" class="seg-btn ${state.unit==='lbs'?'active':''}" onclick="state.unit='lbs';saveState();renderHistoryTab()">LBS</button>
+              </div>
+            </div>
+            <div class="list-row"><span style="font-weight:600">Achievement Mode</span>
+              <div class="seg">
+                <button type="button" class="seg-btn ${state.milestoneMode==='strict'?'active':''}" onclick="state.milestoneMode='strict';saveState();renderHistoryTab()">Strict Wt</button>
+                <button type="button" class="seg-btn ${state.milestoneMode==='1rm'?'active':''}" onclick="state.milestoneMode='1rm';saveState();renderHistoryTab()">Est. 1RM</button>
+              </div>
+            </div>
+            <button type="button" class="list-row" style="width:100%" onclick="loadDemoData()">
+              <span style="font-weight:700;color:var(--vermilion)">⚡ Load 2-Week Demo (100kg Bench &amp; Evolutions)</span>${ICONS.chevRight}
+            </button>
+            <button type="button" class="list-row" style="width:100%" onclick="downloadCalendarAlert()">
+              <span style="font-weight:600">Set 2-Week Progression Reminder (.ics)</span>${ICONS.chevRight}
+            </button>
+            <button type="button" class="list-row" style="width:100%" onclick="exportJson()">
+              <span style="font-weight:600">Export JSON Backup</span>${ICONS.chevRight}
+            </button>
+            <button type="button" class="list-row" style="width:100%" onclick="document.getElementById('importJsonInput').click()">
+              <span style="font-weight:600">Import JSON Backup</span>${ICONS.chevRight}
+            </button>
+            <button id="resetBtn" type="button" class="list-row" style="width:100%" onclick="handleResetTap()">
+              <span style="font-weight:700;color:var(--vermilion)">Reset All Data</span>
+            </button>
+          </div>
+
+          <div class="label-cap">Sealed Workouts</div>
+          ${sorted.length ? sorted.map(h => `
+            <div class="ink-frame" style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                <div>
+                  <div style="display:flex;align-items:center;gap:7px">
+                    <span class="serif-cap" style="font-size:14px;font-weight:700">${esc(h.dayName)}</span>
+                    ${h.prCount ? `<span class="ribbon-tag ribbon-gold">★ ${h.prCount} PR</span>` : ''}
+                  </div>
+                  <div class="mono" style="font-size:11px;color:var(--ink-2);margin-top:2px">${new Date(h.timestamp).toLocaleDateString()} · ${fmtDur(h.durationSec||0)} · ${(h.volume||0).toLocaleString()} ${h.unit||'kg'}</div>
+                </div>
+                <button type="button" class="icon-seal" style="width:30px;height:30px" onclick="state.history=state.history.filter(x=>x.id!=='${h.id}');saveState();renderHistoryTab()">${ICONS.trash}</button>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px;padding-top:6px;border-top:1px solid var(--rule)">
+                ${(h.exercises||[]).map(ex => `<div style="display:flex;justify-content:space-between;font-size:13px;gap:8px"><span class="truncate" style="color:var(--ink-2)">${esc(ex.name)}</span><span class="mono" style="font-size:11.5px;font-weight:700;flex-shrink:0">${(ex.sets||[]).map(s=>`${s.weight}×${s.reps}`).join(', ')}</span></div>`).join('')}
+              </div>
+            </div>
+          `).join('') : `<div class="ink-frame" style="text-align:center;color:var(--ink-2);padding:22px">No sealed workouts yet. Tap <strong>Load 2-Week Demo</strong> above to preview!</div>`}
+        </div>
+      `;
+    }
+
+    let resetArmed = false;
+    window.handleResetTap = function() {
+      const btn = document.getElementById('resetBtn');
+      if (!resetArmed) {
+        resetArmed = true; if (btn) btn.querySelector('span').textContent = 'Tap again to confirm full reset';
+        setTimeout(() => { resetArmed = false; if (btn) btn.querySelector('span').textContent = 'Reset All Data'; }, 3500);
+        return;
+      }
+      localStorage.removeItem(STORAGE_KEY); state = createInitialState();
+      applyTheme(); saveState(); renderCurrentTab(); showToast('Grimoire reset');
+    };
+
+    window.loadDemoData = function() {
+      const now = Date.now(), d = 86400000, u = state.unit;
+      const w = kg => u === 'lbs' ? Math.round((kg * 2.20462) / 5) * 5 : kg;
+      state.history = [
+        { id: uid('s'), timestamp: now - 16 * d, programName: 'Rotating Upper / Lower / Rest', dayName: 'Upper A', durationSec: 2310, unit: u, volume: 3600, prCount: 0, companionId: state.companionId, exercises: [
+          { name: 'Incline Dumbbell Press', sets: [{ type: 'N', weight: w(32), reps: 8 }, { type: 'N', weight: w(32), reps: 8 }] },
+          { name: 'Chest-Supported Row', sets: [{ type: 'N', weight: w(65), reps: 10 }, { type: 'N', weight: w(65), reps: 9 }] }
+        ]},
+        { id: uid('s'), timestamp: now - 3 * d, programName: 'Rotating Upper / Lower / Rest', dayName: 'Lower A', durationSec: 2540, unit: u, volume: 8400, prCount: 2, companionId: state.companionId, exercises: [
+          { name: 'Angled Hack Squat', sets: [{ type: 'N', weight: w(140), reps: 8 }, { type: 'N', weight: w(140), reps: 8 }, { type: 'N', weight: w(140), reps: 8 }] },
+          { name: 'Romanian Deadlift (RDL)', sets: [{ type: 'N', weight: w(140), reps: 8 }, { type: 'N', weight: w(140), reps: 8 }] }
+        ]},
+        { id: uid('s'), timestamp: now - 1 * d, programName: 'Rotating Upper / Lower / Rest', dayName: 'Upper B', durationSec: 2290, unit: u, volume: 4250, prCount: 1, companionId: state.companionId, exercises: [
+          { name: 'Flat Machine Chest Press', sets: [{ type: 'N', weight: w(100), reps: 6 }, { type: 'N', weight: w(100), reps: 6 }] },
+          { name: 'Incline Dumbbell Press', sets: [{ type: 'N', weight: w(32), reps: 10 }, { type: 'N', weight: w(32), reps: 10 }] },
+          { name: 'Chest-Supported Row', sets: [{ type: 'N', weight: w(65), reps: 10 }, { type: 'N', weight: w(65), reps: 9 }] }
+        ]}
+      ];
+      for (let i = 1; i <= 6; i++) state.dayLog[todayKey(new Date(now - i * d))] = i === 2 ? 'shield' : 'workout';
+      state.xp = Math.max(state.xp, 1250);
+      getCurrentStreak();
+      checkAllNewAchievements();
+      saveState(); renderCurrentTab(); playSound('pr');
+      showToast('Demo loaded! 100kg Press, 140kg Hack & RDL unlocked!');
+    };
+
+    window.exportJson = function() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `mythiclift-grimoire-${todayKey()}.json`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      showToast('Backup exported');
+    };
+    window.downloadCalendarAlert = function() {
+      const now = new Date(), target = new Date(now.getTime() + FOURTEEN_DAYS_MS); target.setHours(10, 0, 0, 0);
+      const end = new Date(target.getTime() + 30 * 60000);
+      const p = n => String(n).padStart(2, '0');
+      const fmt = dt => `${dt.getFullYear()}${p(dt.getMonth()+1)}${p(dt.getDate())}T${p(dt.getHours())}${p(dt.getMinutes())}00`;
+      const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MythicLift//EN','BEGIN:VEVENT',`UID:mythiclift-${Date.now()}@local`,`DTSTAMP:${fmt(now)}`,`DTSTART:${fmt(target)}`,`DTEND:${fmt(end)}`,'SUMMARY:MythicLift: 2-Week Progressive Overload Check-In','DESCRIPTION:Review your Level Up and Stall alerts in MythicLift Grimoire.','BEGIN:VALARM','TRIGGER:-PT0M','ACTION:DISPLAY','DESCRIPTION:Overload Check-In','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'MythicLift-2-Week-Reminder.ics';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      showToast('2-Week Calendar Reminder downloaded');
+    };
+
+    /* =========================================================================
+       12. TAB 4: SANCTUARY (5-LAYER PARALLAX DIORAMA, LINEAGE & EVOLUTION)
+       ========================================================================= */
+    function renderSanctuaryTab() {
+      const el = document.getElementById('tabSanctuary');
+      const comp = COMPANIONS[state.companionId] || COMPANIONS.dragon;
+      const evo = getCompanionEvo(state.companionId);
+      const dispStage = sanctuaryPreviewStage || evo.stage;
+      const m = computeLifetimeMetrics();
+      const activeForm = state.activeForms[comp.id] || 'base';
+
+      el.innerHTML = `
+        <div class="sticky-top">
+          <div class="nav-header">
+            <div class="serif-cap" style="font-size:15px;font-weight:800">Sanctuary</div>
+            <span class="ribbon-tag ribbon-gold">S${dispStage} · ${comp.stages[dispStage - 1]}</span>
+          </div>
+        </div>
+        <div class="section-pad">
+          <div class="comp-tabs">
+            ${Object.values(COMPANIONS).map(c => `
+              <button type="button" class="comp-tab ${c.id === state.companionId ? 'active' : ''}" onclick="selectCompanion('${c.id}')">
+                <span>${c.short}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="diorama-frame" id="mainDioramaBox" onclick="petCompanion()">
+            <canvas id="habitatCanvas"></canvas>
+            <div class="diorama-hud-top">
+              <div style="display:flex;gap:5px;align-items:center">
+                <span id="tiltReadout" class="hud-chip">TILT 0°</span>
+                ${tilt.needsIosPerm ? `<button type="button" class="stage-btn active" onclick="event.stopPropagation();requestTiltPermission()">Enable Tilt</button>` : `<button type="button" class="stage-btn" onclick="event.stopPropagation();recalibrateTilt()">Recalibrate</button>`}
+              </div>
+              <div style="display:flex;gap:3px">
+                ${[1,2,3,4,5].map(s => `
+                  <button type="button" class="stage-btn ${dispStage===s?'active':''}" onclick="event.stopPropagation();sanctuaryPreviewStage=${s === sanctuaryPreviewStage ? 'null' : s};renderSanctuaryTab()">S${s}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="diorama-hud-bot">
+              <span class="hud-chip">Tilt phone or drag to inspect 5-layer depth</span>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <button type="button" class="btn-seal btn-seal-sm btn-vermilion" onclick="playCompanionTheater('${comp.id}','victory')">▶ Play Victory Show</button>
+            <button type="button" class="btn-seal btn-seal-sm btn-gold" onclick="playCompanionTheater('${comp.id}','achievement')">✦ Play Milestone Show</button>
+          </div>
+
+          <div class="lineage-plaque">
+            <strong>Artist Lineage</strong><br/>${esc(comp.lineage)}
+          </div>
+
+          <div class="ink-frame" style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <div>
+                <div class="serif-cap" style="font-size:14.5px;font-weight:800">${comp.name}</div>
+                <div style="font-size:13px;color:var(--ink-2)">${comp.evoRule}</div>
+              </div>
+              <span class="mono" style="font-size:12.5px;font-weight:800;color:var(--jade);flex-shrink:0">${evo.label}</span>
+            </div>
+            <div style="width:100%;height:7px;background:var(--well);border:1px solid var(--rule-strong)">
+              <div style="height:100%;width:${evo.pct}%;background:var(--vermilion);transition:width 0.35s"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2)">
+              <span>Earned Stage ${evo.stage}/5: <strong>${evo.name}</strong></span>
+              <span class="mono">${evo.isMax ? 'Max' : `Next: ${evo.nextName}`}</span>
+            </div>
+          </div>
+
+          <div class="ink-frame" style="display:flex;flex-direction:column;gap:8px">
+            <div class="label-cap">Elemental Pigment Finishes</div>
+            <div class="chip-row">
+              ${comp.forms.map(fm => {
+                const unlocked = !fm.req || state.unlockedAch.includes(fm.req);
+                return `<button type="button" class="chip ${activeForm===fm.id?'active':''}" style="${unlocked?'':'opacity:0.45'}"
+                  onclick="selectForm('${comp.id}','${fm.id}',${unlocked})">${unlocked ? '' : '🔒 '}${fm.name}</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="label-cap">${comp.name} Universal Iron Milestones</div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            ${comp.achievements.map(a => {
+              const p = a.check(m), done = p >= 100 || state.unlockedAch.includes(a.id);
+              return `
+                <div class="ink-frame" style="display:flex;flex-direction:column;gap:6px;${done ? 'border-color:var(--gold)' : ''}">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+                    <div>
+                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                        <span class="serif-cap" style="font-size:13px;font-weight:700">${a.name}</span>
+                        ${done ? `<span class="ribbon-tag ribbon-gold">★ SEALED</span>` : ''}
+                      </div>
+                      <div style="font-size:13px;color:var(--ink-2);margin-top:2px">${state.unit === 'lbs' ? a.reqLbs : a.reqKg}</div>
+                    </div>
+                    <span class="mono" style="font-size:11.5px;font-weight:800;color:${done ? 'var(--gold)' : 'var(--ink-2)'}">${done ? '100%' : p + '%'}</span>
+                  </div>
+                  <div style="width:100%;height:6px;background:var(--well);border:1px solid var(--rule)">
+                    <div style="height:100%;width:${done ? 100 : p}%;background:${done ? 'var(--gold)' : 'var(--vermilion)'}"></div>
+                  </div>
+                  <div class="mono" style="font-size:11px;color:var(--ink-2)">Current Best: ${a.best(m, state.unit)}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+      attachPointerParallax(document.getElementById('mainDioramaBox'));
+    }
+
+    window.selectCompanion = function(id) {
+      state.companionId = id; sanctuaryPreviewStage = null; lastQuoteOverride = null;
+      saveState(); renderSanctuaryTab(); playSound('pet');
+      showToast(`Active Companion: ${COMPANIONS[id].name}`);
+    };
+    window.selectForm = function(compId, formId, unlocked) {
+      if (!unlocked) { showToast('Seal the matching Iron Milestone to unlock this pigment'); return; }
+      state.activeForms[compId] = formId; saveState(); renderSanctuaryTab(); playSound('pet');
+    };
+
+    const petState = { hopY: 0, hopV: 0 };
+    window.petCompanion = function() { petState.hopV = -5.5; playSound('pet'); };
+
+    /* =========================================================================
+       13. UNIFIED 60FPS PARALLAX, DIORAMA & MICRO-VFX LOOP
+       ========================================================================= */
+    let animFrame = 0;
+    function mainLoop() {
+      animFrame++;
+      tilt.curX += (tilt.targetX - tilt.curX) * 0.12;
+      tilt.curY += (tilt.targetY - tilt.curY) * 0.12;
+
+      const rd = document.getElementById('tiltReadout');
+      if (rd) rd.textContent = `TILT ${tilt.degX >= 0 ? '+' : ''}${tilt.degX}°`;
+
+      if (microParticles.length && microCanvas) {
+        const { ctx, w, h } = sizeHiDpi(microCanvas);
+        ctx.clearRect(0, 0, w, h);
+        for (let i = microParticles.length - 1; i >= 0; i--) {
+          const pt = microParticles[i];
+          pt.x += pt.vx; pt.y += pt.vy; pt.vy += pt.grav; pt.life--;
+          ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+          ctx.fillStyle = pt.c;
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
+          if (pt.life <= 0) microParticles.splice(i, 1);
+        }
+        ctx.globalAlpha = 1;
+        if (!microParticles.length) ctx.clearRect(0, 0, w, h);
+      }
+
+      if (petState.hopY < 0 || petState.hopV < 0) {
+        petState.hopY += petState.hopV; petState.hopV += 0.52;
+        if (petState.hopY > 0) { petState.hopY = 0; petState.hopV = 0; }
+      }
+
+      const evo = getCompanionEvo(state.companionId);
+      const formId = state.activeForms[state.companionId] || 'base';
+
+      const mini = document.getElementById('miniCompCanvas');
+      if (mini && state.activeTab === 'workout') {
+        renderParallaxDiorama(mini, state.companionId, evo.stage, formId, animFrame, true);
+      }
+
+      const hab = document.getElementById('habitatCanvas');
+      if (hab && state.activeTab === 'sanctuary') {
+        renderParallaxDiorama(hab, state.companionId, sanctuaryPreviewStage || evo.stage, formId, animFrame, false);
+      }
+
+      requestAnimationFrame(mainLoop);
+    }
+
+    /* =========================================================================
+       14. SHEET, TOAST, IMPORT & SAFE DOMContentLoaded BOOTSTRAP
+       ========================================================================= */
+    function openSheet(title, html) {
+      document.getElementById('sheetTitle').textContent = title;
+      document.getElementById('sheetBody').innerHTML = html;
+      document.getElementById('sheetBackdrop').classList.remove('hidden');
+    }
+    window.closeSheet = function() { document.getElementById('sheetBackdrop').classList.add('hidden'); };
+
+    function showToast(msg) {
+      const el = document.getElementById('toastEl');
+      if (!el) return;
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function bootApp() {
+      const importEl = document.getElementById('importJsonInput');
+      if (importEl) {
+        importEl.addEventListener('change', e => {
+          const f = e.target.files?.[0]; if (!f) return;
+          const r = new FileReader();
+          r.onload = ev => {
+            try {
+              const p = JSON.parse(ev.target.result);
+              if (p && Array.isArray(p.programs) && p.programs.length) {
+                state = { ...createInitialState(), ...p };
+                applyTheme(); saveState(); renderCurrentTab(); showToast('Grimoire backup restored');
+              }
+            } catch (err) { showToast('Invalid JSON file'); }
+          };
+          r.readAsText(f); e.target.value = '';
+        });
+      }
+      loadState();
+      switchTab(state.activeTab || 'workout');
+      loadExerciseDb();
+      requestAnimationFrame(mainLoop);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>
